@@ -557,13 +557,9 @@ fetch('https://alekeagle.me/api/users/1234567890123/email', {
 - 500 Internal Server Error
   - [Internal](/reference/errors#internal)
 
-## PUT /users/verify
+## PUT /users/me/verify
 
 Verifies a user's email using the token sent to their email.
-
-::: info Authorization Not Required
-This endpoint does not require an authorization header.
-:::
 
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
@@ -586,15 +582,18 @@ and will fail with the error [ServiceUnavailable](/reference/errors#serviceunava
 
 ```sh [cURL]
 curl -X PUT \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"token": "1234567890123456789012345678901234567890123456789012345678901234"}' \
-https://alekeagle.me/api/users/verify
+https://alekeagle.me/api/users/me/verify
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/verify', {
+fetch('https://alekeagle.me/api/users/me/verify', {
   method: 'PUT',
   headers: {
+    'Authorization':
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
@@ -615,6 +614,7 @@ fetch('https://alekeagle.me/api/users/verify', {
   - [EmailAlreadyVerified](/reference/errors#emailalreadyverified)
 - 403 Forbidden
   - [Banned](/reference/errors#banned)
+  - [InvalidUser](/reference/errors#invaliduser)
 - 429 Too Many Requests
   - [RateLimited](/reference/errors#ratelimited)
 - 500 Internal Server Error
@@ -1544,7 +1544,7 @@ fetch('https://alekeagle.me/api/users/me', {
 
 **Responses**
 
-- 200 OK
+- 202 Accepted
   - [DeleteUser](/reference/successes#deleteuser)
 - 400 Bad Request
   - [MissingFields](/reference/errors#missingfields)
@@ -1616,7 +1616,7 @@ fetch('https://alekeagle.me/api/users/1234567890123', {
 
 **Responses**
 
-- 200 OK
+- 202 Accepted
   - [DeleteUser](/reference/successes#deleteuser)
 - 400 Bad Request
   - [MissingFields](/reference/errors#missingfields)
@@ -1689,7 +1689,7 @@ fetch('https://alekeagle.me/api/users', {
 
 **Responses**
 
-- 200 OK
+- 202 Accepted
   - [DeleteUsers](/reference/successes#deleteusers)
 - 400 Bad Request
   - [MissingFields](/reference/errors#missingfields)

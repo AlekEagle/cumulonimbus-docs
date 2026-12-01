@@ -5,61 +5,62 @@ import { withPwa } from '@vite-pwa/vitepress';
 export default withPwa(
   defineConfig({
     pwa: {
-      outDir: '../.vitepress/dist',
-      srcDir: './src',
-      workbox: {
+      includeManifestIcons: false,
+      generateSW: {
         globDirectory: './.vitepress/dist',
+        navigateFallback: 'index.html',
+        cleanupOutdatedCaches: true,
       },
       manifest: {
         scope: '/',
         start_url: '/',
-        id: 'https://docs.alekeagle.me',
+        id: 'https://docs.cumulonimbus.link',
         name: 'Cumulonimbus Docs',
         short_name: 'Cumulonimbus Documentation',
         description: 'Cumulonimbus API Documentation',
         icons: [
           {
-            src: 'https://alekeagle.me/icons/72x72.png',
+            src: 'https://cumulonimbus.link/icons/72x72.png',
             sizes: '72x72',
             type: 'image/png',
           },
           {
-            src: 'https://alekeagle.me/icons/96x96.png',
+            src: 'https://cumulonimbus.link/icons/96x96.png',
             sizes: '96x96',
             type: 'image/png',
           },
           {
-            src: 'https://alekeagle.me/icons/128x128.png',
+            src: 'https://cumulonimbus.link/icons/128x128.png',
             sizes: '128x128',
             type: 'image/png',
           },
           {
-            src: 'https://alekeagle.me/icons/144x144.png',
+            src: 'https://cumulonimbus.link/icons/144x144.png',
             sizes: '144x144',
             type: 'image/png',
           },
           {
-            src: 'https://alekeagle.me/icons/152x152.png',
+            src: 'https://cumulonimbus.link/icons/152x152.png',
             sizes: '152x152',
             type: 'image/png',
           },
           {
-            src: 'https://alekeagle.me/icons/192x192.png',
+            src: 'https://cumulonimbus.link/icons/192x192.png',
             sizes: '192x192',
             type: 'image/png',
           },
           {
-            src: 'https://alekeagle.me/icons/384x384.png',
+            src: 'https://cumulonimbus.link/icons/384x384.png',
             sizes: '384x384',
             type: 'image/png',
           },
           {
-            src: 'https://alekeagle.me/icons/512x512.png',
+            src: 'https://cumulonimbus.link/icons/512x512.png',
             sizes: '512x512',
             type: 'image/png',
           },
           {
-            src: 'https://alekeagle.me/icons/maskable.png',
+            src: 'https://cumulonimbus.link/icons/maskable.png',
             sizes: '1024x1024',
             type: 'image/png',
             purpose: 'maskable',
@@ -75,7 +76,7 @@ export default withPwa(
     description: 'API Documentation',
     themeConfig: {
       // https://vitepress.dev/reference/default-theme-config
-      logo: 'https://alekeagle.me/Cumulonimbus.webp',
+      logo: 'https://cumulonimbus.link/Cumulonimbus.webp',
       nav: [
         { text: 'Home', link: '/' },
         { text: 'API', link: '/api/' },
@@ -173,14 +174,14 @@ export default withPwa(
         'link',
         {
           rel: 'icon',
-          href: 'https://alekeagle.me/Cumulonimbus.webp',
+          href: 'https://cumulonimbus.link/Cumulonimbus.webp',
         },
       ],
       [
         'meta',
         {
           name: 'og:image',
-          content: 'https://alekeagle.me/Cumulonimbus.webp',
+          content: 'https://cumulonimbus.link/Cumulonimbus.webp',
         },
       ],
     ],

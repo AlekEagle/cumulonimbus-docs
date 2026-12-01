@@ -6,20 +6,24 @@ Here you can find everything that might be useful to keep in close reach wheneve
 
 The base URL for API endpoints:
 
+::: warning Migration
+The old base URL `https://alekeagle.me/api` is being deprecated and replaced with the new base URL `https://cumulonimbus.link/api`. The old URL will continue to work to allow for a smooth transition period.
+:::
+
 ```txt
-https://alekeagle.me/api
+https://cumulonimbus.link/api
 ```
 
 The base URL for fetching thumbnails:
 
 ```txt
-https://previews.alekeagle.me
+https://previews.cumulonimbus.link
 ```
 
 The base URL for fetching user-generated content:
 
 ```txt
-https://cdn.alekeagle.me
+https://cdn.cumulonimbus.link
 ```
 
 ## Kill Switches

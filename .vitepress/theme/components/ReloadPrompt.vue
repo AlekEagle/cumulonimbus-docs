@@ -18,6 +18,7 @@
   }
 
   onBeforeMount(async () => {
+    // @ts-ignore
     const { registerSW } = await import('virtual:pwa-register');
     updateServiceWorker = registerSW({
       immediate: true,
@@ -26,7 +27,7 @@
       onRegistered() {
         console.info('Service Worker registered');
       },
-      onRegisterError(e) {
+      onRegisterError(e: Error) {
         console.error('Service Worker registration error!', e);
       },
     });

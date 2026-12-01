@@ -1153,7 +1153,7 @@ fetch('https://alekeagle.me/api/users/1234567890123/files/all', {
 
 **Responses**
 
-- 200 OK
+- 202 Accepted
   - [DeleteFiles](/reference/successes#deletefiles)
 - 401 Unauthorized
   - [InvalidSession](/reference/errors#invalidsession)
@@ -1228,7 +1228,7 @@ fetch('https://alekeagle.me/api/users/me/files/all', {
 
 **Responses**
 
-- 200 OK
+- 202 Accepted
   - [DeleteFiles](/reference/successes#deletefiles)
 - 401 Unauthorized
   - [InvalidSession](/reference/errors#invalidsession)

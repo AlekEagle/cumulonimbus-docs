@@ -1,4 +1,4 @@
-import { h } from 'vue';
+import { h, App } from 'vue';
 import DefaultTheme from 'vitepress/theme';
 
 import ReloadPrompt from './components/ReloadPrompt.vue';
@@ -11,7 +11,7 @@ const components = import.meta.glob(
 
 export default {
   extends: DefaultTheme,
-  enhanceApp({ app }) {
+  enhanceApp({ app }: { app: App }) {
     for (const path in components) {
       const name = path.match(/\.\/components\/(.*)\.(vue|md)$/)?.[1];
       if (name) {
