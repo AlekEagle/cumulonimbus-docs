@@ -81,7 +81,6 @@ export default withPwa(
         { text: 'Home', link: '/' },
         { text: 'API', link: '/api/' },
         { text: 'Reference', link: '/reference/' },
-        { text: 'Wrapper', link: '/lib/' },
       ],
 
       sidebar: [
@@ -138,16 +137,6 @@ export default withPwa(
             {
               text: 'Errors',
               link: '/reference/errors',
-            },
-          ],
-        },
-        {
-          text: 'Wrapper',
-          link: '/lib/',
-          items: [
-            {
-              text: 'Cumulonimbus',
-              link: '/lib/cumulonimbus',
             },
           ],
         },
