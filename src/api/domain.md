@@ -18,11 +18,11 @@ List all available domains.
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/domains
+https://cumulonimbus.link/api/domains
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/domains', {
+fetch('https://cumulonimbus.link/api/domains', {
   method: 'GET',
   headers: {
     Authorization:
@@ -65,11 +65,11 @@ Get a domain by its ID.
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/domains/alekeagle.me
+https://cumulonimbus.link/api/domains/cumulonimbus.link
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/domains/alekeagle.me', {
+fetch('https://cumulonimbus.link/api/domains/cumulonimbus.link', {
   method: 'GET',
   headers: {
     Authorization:
@@ -125,11 +125,11 @@ curl -X POST \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"id": "example.com", "subdomains": true}' \
-https://alekeagle.me/api/domains
+https://cumulonimbus.link/api/domains
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/domains', {
+fetch('https://cumulonimbus.link/api/domains', {
   method: 'POST',
   headers: {
     'Authorization':
@@ -185,11 +185,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/domains/example.com/subdomains
+https://cumulonimbus.link/api/domains/example.com/subdomains
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/domains/example.com/subdomains', {
+fetch('https://cumulonimbus.link/api/domains/example.com/subdomains', {
   method: 'PUT',
   headers: {
     Authorization:
@@ -244,11 +244,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/domains/example.com/subdomains
+https://cumulonimbus.link/api/domains/example.com/subdomains
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/domains/example.com/subdomains', {
+fetch('https://cumulonimbus.link/api/domains/example.com/subdomains', {
   method: 'DELETE',
   headers: {
     Authorization:
@@ -303,11 +303,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/domains/example.com
+https://cumulonimbus.link/api/domains/example.com
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/domains/example.com', {
+fetch('https://cumulonimbus.link/api/domains/example.com', {
   method: 'DELETE',
   headers: {
     Authorization:
@@ -362,7 +362,7 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '["example.com", "example.org"]' \
-https://alekeagle.me/api/domains
+https://cumulonimbus.link/api/domains
 ```
 
 ```js [JS Fetch]

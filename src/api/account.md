@@ -34,11 +34,11 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 curl -X POST \
 -H "Content-Type: application/json" \
 -d '{"username": "alekeagle", "email": "waycoolemail@waycooldomain.biz", "password": "password", "rememberMe": true}' \
-https://alekeagle.me/api/register
+https://cumulonimbus.link/api/register
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/register', {
+fetch('https://cumulonimbus.link/api/register', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -99,11 +99,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users
+https://cumulonimbus.link/api/users
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users', {
+fetch('https://cumulonimbus.link/api/users', {
   method: 'GET',
   headers: {
     Authorization:
@@ -148,11 +148,11 @@ There are no parameters for this endpoint.
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users/me
+https://cumulonimbus.link/api/users/me
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me', {
+fetch('https://cumulonimbus.link/api/users/me', {
   method: 'GET',
   headers: {
     Authorization:
@@ -204,11 +204,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users/1234567890123
+https://cumulonimbus.link/api/users/1234567890123
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123', {
+fetch('https://cumulonimbus.link/api/users/1234567890123', {
   method: 'GET',
   headers: {
     Authorization:
@@ -276,11 +276,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"username": "alekeagle", "password": "your-password"}' \
-https://alekeagle.me/api/users/me/username # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/me/username # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/username', {
+fetch('https://cumulonimbus.link/api/users/me/username', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -352,11 +352,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"username": "alekeagle", "password": "your-password"}' \
-https://alekeagle.me/api/users/1234567890123/username
+https://cumulonimbus.link/api/users/1234567890123/username
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/username', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/username', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -437,11 +437,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"email": "waycoolemail@waycooldomain.biz", "password": "your-password"}' \
-https://alekeagle.me/api/users/me/email # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/me/email # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/email', {
+fetch('https://cumulonimbus.link/api/users/me/email', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -513,11 +513,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"email": "waycoolemail@waycooldomain.biz", "password": "your-password"}' \
-https://alekeagle.me/api/users/1234567890123/email # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/1234567890123/email # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/email', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/email', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -585,11 +585,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"token": "1234567890123456789012345678901234567890123456789012345678901234"}' \
-https://alekeagle.me/api/users/me/verify
+https://cumulonimbus.link/api/users/me/verify
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/verify', {
+fetch('https://cumulonimbus.link/api/users/me/verify', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -654,11 +654,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"password": "your-password"}' \
-https://alekeagle.me/api/users/1234567890123/verify # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/1234567890123/verify # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/verify', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/verify', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -726,11 +726,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"password": "your-password"}' \
-https://alekeagle.me/api/users/1234567890123/verify # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/1234567890123/verify # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/verify', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/verify', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -798,11 +798,11 @@ There are no parameters for this endpoint.
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users/me/verify
+https://cumulonimbus.link/api/users/me/verify
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/verify', {
+fetch('https://cumulonimbus.link/api/users/me/verify', {
   method: 'GET',
   headers: {
     Authorization:
@@ -856,11 +856,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users/1234567890123/verify
+https://cumulonimbus.link/api/users/1234567890123/verify
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/verify', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/verify', {
   method: 'GET',
   headers: {
     Authorization:
@@ -930,11 +930,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{ "password": "your-password", "newPassword": "password1", "confirmNewPassword": "password1"}' \
-https://alekeagle.me/api/users/me/password # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/me/password # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/password', {
+fetch('https://cumulonimbus.link/api/users/me/password', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -1006,11 +1006,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{ "password": "your-password", "newPassword": "password1", "confirmNewPassword": "password1"}' \
-https://alekeagle.me/api/users/1234567890123/password # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/1234567890123/password # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/password', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/password', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -1081,11 +1081,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"password": "your-password"}' \
-https://alekeagle.me/api/users/1234567890123/staff # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/1234567890123/staff # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/staff', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/staff', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -1155,11 +1155,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"password": "your-password"}' \
-https://alekeagle.me/api/users/1234567890123/staff # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/1234567890123/staff # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/staff', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/staff', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -1229,11 +1229,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"reason":"Hurt my feel goods :(", "password":"your-password"}' \
-https://alekeagle.me/api/users/1234567890123/ban # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/1234567890123/ban # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/ban', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/ban', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -1301,11 +1301,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"password":"your-password"}' \
-https://alekeagle.me/api/users/1234567890123/ban # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/1234567890123/ban # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/ban', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/ban', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -1375,11 +1375,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"domain": "example.com", "subdomain": "this-is-an"}' \
-https://alekeagle.me/api/users/me/domain
+https://cumulonimbus.link/api/users/me/domain
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/domain', {
+fetch('https://cumulonimbus.link/api/users/me/domain', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -1446,11 +1446,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"domain": "example.com", "subdomain": "this-is-an"}' \
-https://alekeagle.me/api/users/1234567890123/domain
+https://cumulonimbus.link/api/users/1234567890123/domain
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/domain', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/domain', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -1523,11 +1523,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"password": "your-password"}' \
-https://alekeagle.me/api/users/me
+https://cumulonimbus.link/api/users/me
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me', {
+fetch('https://cumulonimbus.link/api/users/me', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -1594,11 +1594,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"username": "alekeagle", "password": "password"}' \
-https://alekeagle.me/api/users/1234567890123 # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/1234567890123 # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123', {
+fetch('https://cumulonimbus.link/api/users/1234567890123', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -1667,11 +1667,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"ids": ["1647015028626", "1647015028626"], "password": "your-password"}' \
-https://alekeagle.me/api/users # Password is required for identity reverification.
+https://cumulonimbus.link/api/users # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users', {
+fetch('https://cumulonimbus.link/api/users', {
   method: 'DELETE',
   headers: {
     'Authorization':

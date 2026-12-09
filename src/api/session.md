@@ -38,11 +38,11 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 curl -X POST \
 -H "Content-Type: application/json" \
 -d '{"username": "username", "password": "password", "rememberMe": true}' \
-https://alekeagle.me/api/login
+https://cumulonimbus.link/api/login
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/login', {
+fetch('https://cumulonimbus.link/api/login', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -122,11 +122,11 @@ curl -X POST \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"name":"Upload Only Token", "permissionFlags": 2, "longLived": true, "password": "your-password"}' \
-https://alekeagle.me/api/users/me/sessions # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/me/sessions # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/sessions', {
+fetch('https://cumulonimbus.link/api/users/me/sessions', {
   method: 'POST',
   headers: {
     'Authorization':
@@ -185,11 +185,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users/me/sessions/me
+https://cumulonimbus.link/api/users/me/sessions/me
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/sessions/me', {
+fetch('https://cumulonimbus.link/api/users/me/sessions/me', {
   method: 'GET',
   headers: {
     Authorization:
@@ -242,11 +242,11 @@ curl -X PATCH \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"name":"New Session Name"}' \
-https://alekeagle.me/api/users/me/sessions/1234567890
+https://cumulonimbus.link/api/users/me/sessions/1234567890
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/sessions/1234567890', {
+fetch('https://cumulonimbus.link/api/users/me/sessions/1234567890', {
   method: 'PATCH',
   headers: {
     'Authorization':
@@ -301,11 +301,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users/1234567890123/sessions/1234567890
+https://cumulonimbus.link/api/users/1234567890123/sessions/1234567890
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/1234567890123/sessions/1234567890', {
+fetch('https://cumulonimbus.link/api/1234567890123/sessions/1234567890', {
   method: 'GET',
   headers: {
     Authorization:
@@ -365,11 +365,11 @@ curl -X PATCH \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"name":"New Session Name"}' \
-https://alekeagle.me/api/users/1234567890123/sessions/1234567890
+https://cumulonimbus.link/api/users/1234567890123/sessions/1234567890
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/sessions/1234567890', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/sessions/1234567890', {
   method: 'PATCH',
   headers: {
     'Authorization':
@@ -426,11 +426,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users/me/sessions
+https://cumulonimbus.link/api/users/me/sessions
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/sessions', {
+fetch('https://cumulonimbus.link/api/users/me/sessions', {
   method: 'GET',
   headers: {
     Authorization:
@@ -484,11 +484,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users/1234567890123/sessions
+https://cumulonimbus.link/api/users/1234567890123/sessions
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/sessions', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/sessions', {
   method: 'GET',
   headers: {
     Authorization:
@@ -547,11 +547,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users/me/sessions/me
+https://cumulonimbus.link/api/users/me/sessions/me
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/sessions/me', {
+fetch('https://cumulonimbus.link/api/users/me/sessions/me', {
   method: 'DELETE',
   headers: {
     Authorization:
@@ -606,11 +606,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users/1234567890123/sessions/1234567890
+https://cumulonimbus.link/api/users/1234567890123/sessions/1234567890
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/sessions/1234567890', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/sessions/1234567890', {
   method: 'DELETE',
   headers: {
     Authorization:
@@ -672,11 +672,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"ids":["me", "1234567890"]}' \
-https://alekeagle.me/api/users/me/sessions
+https://cumulonimbus.link/api/users/me/sessions
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/sessions', {
+fetch('https://cumulonimbus.link/api/users/me/sessions', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -736,11 +736,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"ids":["1234567890"]}' \
-https://alekeagle.me/api/users/1234567890123/sessions
+https://cumulonimbus.link/api/users/1234567890123/sessions
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/sessions', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/sessions', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -800,11 +800,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users/me/sessions/all?include-self=true
+https://cumulonimbus.link/api/users/me/sessions/all?include-self=true
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/sessions/all?include-self=true', {
+fetch('https://cumulonimbus.link/api/users/me/sessions/all?include-self=true', {
   method: 'DELETE',
   headers: {
     Authorization:
@@ -856,11 +856,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/users/1234567890123/sessions/all
+https://cumulonimbus.link/api/users/1234567890123/sessions/all
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/sessions/all', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/sessions/all', {
   method: 'DELETE',
   headers: {
     Authorization:

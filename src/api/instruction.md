@@ -18,11 +18,11 @@ Returns a list of all instructions.
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/instructions
+https://cumulonimbus.link/api/instructions
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/instructions', {
+fetch('https://cumulonimbus.link/api/instructions', {
   method: 'GET',
   headers: {
     Authorization:
@@ -65,11 +65,11 @@ Returns a single instruction.
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/instructions/generic-service
+https://cumulonimbus.link/api/instructions/generic-service
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/instructions/generic-service', {
+fetch('https://cumulonimbus.link/api/instructions/generic-service', {
   method: 'GET',
   headers: {
     Authorization:
@@ -122,11 +122,11 @@ curl -X POST \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"name":"Generic Service","description":"A generic service","steps":[{"action":"DOWNLOAD_CONFIG_FILE","content":"Click me to download the configuration file!"},{"action":"COPY_TOKEN_TO_CLIPBOARD","content":"Copy the token to your clipboard."},{"action":"OPEN_URL","content":"Open the following URL.","url":"https://example.com"},{"action":"NOOP","content":"Run the file provided."}]}' \
-https://alekeagle.me/api/instructions
+https://cumulonimbus.link/api/instructions
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/instructions', {
+fetch('https://cumulonimbus.link/api/instructions', {
   method: 'POST',
   headers: {
     'Authorization':
@@ -210,11 +210,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"name":"Generic Service"}' \
-https://alekeagle.me/api/instructions/generic-service/name
+https://cumulonimbus.link/api/instructions/generic-service/name
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/instructions/generic-service/name', {
+fetch('https://cumulonimbus.link/api/instructions/generic-service/name', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -274,21 +274,24 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"description":"A generic service"}' \
-https://alekeagle.me/api/instructions/generic-service/description
+https://cumulonimbus.link/api/instructions/generic-service/description
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/instructions/generic-service/description', {
-  method: 'PUT',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/instructions/generic-service/description',
+  {
+    method: 'PUT',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      description: 'A generic service',
+    }),
   },
-  body: JSON.stringify({
-    description: 'A generic service',
-  }),
-});
+);
 ```
 
 :::
@@ -337,11 +340,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"steps":[{"action":"DOWNLOAD_CONFIG_FILE","content":"Click me to download the configuration file!"},{"action":"COPY_TOKEN_TO_CLIPBOARD","content":"Copy the token to your clipboard."},{"action":"OPEN_URL","content":"Open the following URL.","url":"https://example.com"},{"action":"NOOP","content":"Run the file provided."}]}' \
-https://alekeagle.me/api/instructions/generic-service/steps
+https://cumulonimbus.link/api/instructions/generic-service/steps
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/instructions/generic-service/steps', {
+fetch('https://cumulonimbus.link/api/instructions/generic-service/steps', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -419,11 +422,11 @@ This endpoint is not public and requires authentication of a user with `staff` p
 ```sh [cURL]
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/instructions/generic-service
+https://cumulonimbus.link/api/instructions/generic-service
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/instructions/generic-service', {
+fetch('https://cumulonimbus.link/api/instructions/generic-service', {
   method: 'DELETE',
   headers: {
     Authorization:
@@ -475,11 +478,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"ids": ["generic-service", "generic-service-2"]}' \
-https://alekeagle.me/api/instructions
+https://cumulonimbus.link/api/instructions
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/instructions', {
+fetch('https://cumulonimbus.link/api/instructions', {
   method: 'DELETE',
   headers: {
     'Authorization':

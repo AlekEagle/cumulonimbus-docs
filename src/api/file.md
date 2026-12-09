@@ -26,11 +26,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-"https://alekeagle.me/api/files?limit=5&offset=0"
+"https://cumulonimbus.link/api/files?limit=5&offset=0"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/files?limit=5&offset=0', {
+fetch('https://cumulonimbus.link/api/files?limit=5&offset=0', {
   method: 'GET',
   headers: {
     Authorization:
@@ -84,17 +84,20 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-"https://alekeagle.me/api/users/1234567890123/files?limit=5&offset=0"
+"https://cumulonimbus.link/api/users/1234567890123/files?limit=5&offset=0"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/files?limit=5&offset=0', {
-  method: 'GET',
-  headers: {
-    Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+fetch(
+  'https://cumulonimbus.link/api/users/1234567890123/files?limit=5&offset=0',
+  {
+    method: 'GET',
+    headers: {
+      Authorization:
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+    },
   },
-});
+);
 ```
 
 :::
@@ -139,11 +142,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-"https://alekeagle.me/api/users/me/files?limit=5&offset=0&uid=me"
+"https://cumulonimbus.link/api/users/me/files?limit=5&offset=0&uid=me"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/files?limit=5&offset=0&uid=me', {
+fetch('https://cumulonimbus.link/api/users/me/files?limit=5&offset=0&uid=me', {
   method: 'GET',
   headers: {
     Authorization:
@@ -195,11 +198,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-"https://alekeagle.me/api/files/abcdefghij.png"
+"https://cumulonimbus.link/api/files/abcdefghij.png"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/files/abcdefghij.png', {
+fetch('https://cumulonimbus.link/api/files/abcdefghij.png', {
   method: 'GET',
   headers: {
     Authorization:
@@ -254,17 +257,20 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-"https://alekeagle.me/api/users/1234567890123/files/abcdefghij.png"
+"https://cumulonimbus.link/api/users/1234567890123/files/abcdefghij.png"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/files/abcdefghij.png', {
-  method: 'GET',
-  headers: {
-    Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+fetch(
+  'https://cumulonimbus.link/api/users/1234567890123/files/abcdefghij.png',
+  {
+    method: 'GET',
+    headers: {
+      Authorization:
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+    },
   },
-});
+);
 ```
 
 :::
@@ -308,11 +314,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-"https://alekeagle.me/api/users/me/files/abcdefghij.png"
+"https://cumulonimbus.link/api/users/me/files/abcdefghij.png"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/files/abcdefghij.png', {
+fetch('https://cumulonimbus.link/api/users/me/files/abcdefghij.png', {
   method: 'GET',
   headers: {
     Authorization:
@@ -370,12 +376,12 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"name": "My File"}' \
-"https://alekeagle.me/api/users/1234567890123/files/abcdefghij.png/name"
+"https://cumulonimbus.link/api/users/1234567890123/files/abcdefghij.png/name"
 ```
 
 ```js [JS Fetch]
 fetch(
-  'https://alekeagle.me/api/users/1234567890123/files/abcdefghij.png/name',
+  'https://cumulonimbus.link/api/users/1234567890123/files/abcdefghij.png/name',
   {
     method: 'PUT',
     headers: {
@@ -448,11 +454,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"name": "My File"}' \
-"https://alekeagle.me/api/users/me/files/abcdefghij.png/name"
+"https://cumulonimbus.link/api/users/me/files/abcdefghij.png/name"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/files/abcdefghij.png/name', {
+fetch('https://cumulonimbus.link/api/users/me/files/abcdefghij.png/name', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -513,12 +519,12 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-"https://alekeagle.me/api/users/1234567890123/files/abcdefghij.png/name"
+"https://cumulonimbus.link/api/users/1234567890123/files/abcdefghij.png/name"
 ```
 
 ```js [JS Fetch]
 fetch(
-  'https://alekeagle.me/api/users/1234567890123/files/abcdefghij.png/name',
+  'https://cumulonimbus.link/api/users/1234567890123/files/abcdefghij.png/name',
   {
     method: 'DELETE',
     headers: {
@@ -584,11 +590,11 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 ```sh [cURL]
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-"https://alekeagle.me/api/users/me/files/abcdefghij.png/name"
+"https://cumulonimbus.link/api/users/me/files/abcdefghij.png/name"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/files/abcdefghij.png/name', {
+fetch('https://cumulonimbus.link/api/users/me/files/abcdefghij.png/name', {
   method: 'DELETE',
   headers: {
     Authorization:
@@ -656,12 +662,12 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"extension": "png"}' \
-"https://alekeagle.me/api/users/1234567890123/files/abcdefghij.png/extension"
+"https://cumulonimbus.link/api/users/1234567890123/files/abcdefghij.png/extension"
 ```
 
 ```js [JS Fetch]
 fetch(
-  'https://alekeagle.me/api/users/1234567890123/files/abcdefghij.png/extension',
+  'https://cumulonimbus.link/api/users/1234567890123/files/abcdefghij.png/extension',
   {
     method: 'PUT',
     headers: {
@@ -742,11 +748,11 @@ curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"extension": "png"}' \
-"https://alekeagle.me/api/users/me/files/abcdefghij.png/extension"
+"https://cumulonimbus.link/api/users/me/files/abcdefghij.png/extension"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/files/abcdefghij.png/extension', {
+fetch('https://cumulonimbus.link/api/users/me/files/abcdefghij.png/extension', {
   method: 'PUT',
   headers: {
     'Authorization':
@@ -807,17 +813,20 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-"https://alekeagle.me/api/users/1234567890123/files/abcdefghij.png"
+"https://cumulonimbus.link/api/users/1234567890123/files/abcdefghij.png"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/files/abcdefghij.png', {
-  method: 'DELETE',
-  headers: {
-    Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+fetch(
+  'https://cumulonimbus.link/api/users/1234567890123/files/abcdefghij.png',
+  {
+    method: 'DELETE',
+    headers: {
+      Authorization:
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+    },
   },
-});
+);
 ```
 
 :::
@@ -869,11 +878,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-"https://alekeagle.me/api/users/me/files/abcdefghij.png"
+"https://cumulonimbus.link/api/users/me/files/abcdefghij.png"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/files/abcdefghij.png', {
+fetch('https://cumulonimbus.link/api/users/me/files/abcdefghij.png', {
   method: 'DELETE',
   headers: {
     Authorization:
@@ -930,11 +939,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"ids":["abcdefghij.png","klmnopqrst.png"]}' \
-"https://alekeagle.me/api/users/1234567890123/files"
+"https://cumulonimbus.link/api/users/1234567890123/files"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/files', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/files', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -1002,11 +1011,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"ids":["abcdefghij.png","klmnopqrst.png"]}' \
-"https://alekeagle.me/api/users/me/files"
+"https://cumulonimbus.link/api/users/me/files"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/files', {
+fetch('https://cumulonimbus.link/api/users/me/files', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -1066,11 +1075,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"ids":["abcdefghij.png","klmnopqrst.png"]}' \
-"https://alekeagle.me/api/files"
+"https://cumulonimbus.link/api/files"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/files', {
+fetch('https://cumulonimbus.link/api/files', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -1132,11 +1141,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"password":"password"}' \
-"https://alekeagle.me/api/users/1234567890123/files/all"
+"https://cumulonimbus.link/api/users/1234567890123/files/all"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/1234567890123/files/all', {
+fetch('https://cumulonimbus.link/api/users/1234567890123/files/all', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -1207,11 +1216,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"password":"password"}' \
-"https://alekeagle.me/api/users/me/files/all"
+"https://cumulonimbus.link/api/users/me/files/all"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/users/me/files/all', {
+fetch('https://cumulonimbus.link/api/users/me/files/all', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -1283,14 +1292,14 @@ To upload a file, you must use the `multipart/form-data` content type.
 curl -X POST \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -F "file=@/path/to/file.png" \
-"https://alekeagle.me/api/upload"
+"https://cumulonimbus.link/api/upload"
 ```
 
 ```js [JS Fetch]
 const formData = new FormData();
 formData.append('file', file);
 
-fetch('https://alekeagle.me/api/upload', {
+fetch('https://cumulonimbus.link/api/upload', {
   method: 'POST',
   headers: {
     Authorization:

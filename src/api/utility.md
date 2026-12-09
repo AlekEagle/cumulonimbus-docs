@@ -19,11 +19,11 @@ There are no parameters for this endpoint.
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-"https://alekeagle.me/api/loglevel"
+"https://cumulonimbus.link/api/loglevel"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/loglevel', {
+fetch('https://cumulonimbus.link/api/loglevel', {
   method: 'GET',
   headers: {
     Authorization:
@@ -79,11 +79,11 @@ curl -X PATCH \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -H "Content-Type: application/json" \
 -d '{"name":"DEBUG"}' \
-"https://alekeagle.me/api/loglevel"
+"https://cumulonimbus.link/api/loglevel"
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/loglevel', {
+fetch('https://cumulonimbus.link/api/loglevel', {
   method: 'PATCH',
   headers: {
     'Authorization':

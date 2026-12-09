@@ -19,11 +19,11 @@ There are no parameters for this endpoint.
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://alekeagle.me/api/killswitches
+https://cumulonimbus.link/api/killswitches
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/killswitches', {
+fetch('https://cumulonimbus.link/api/killswitches', {
   method: 'GET',
   headers: {
     Authorization:
@@ -77,11 +77,11 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 curl -X PUT \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -d '{"password": "your-password"}' \
-https://alekeagle.me/api/killswitches/0 # Password is required for identity reverification.
+https://cumulonimbus.link/api/killswitches/0 # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/killswitches/0', {
+fetch('https://cumulonimbus.link/api/killswitches/0', {
   method: 'PUT',
   headers: {
     Authorization:
@@ -138,11 +138,11 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -d '{"password": "your-password"}' \
-https://alekeagle.me/api/killswitches/0 # Password is required for identity reverification.
+https://cumulonimbus.link/api/killswitches/0 # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/killswitches/0', {
+fetch('https://cumulonimbus.link/api/killswitches/0', {
   method: 'DELETE',
   headers: {
     Authorization:
@@ -198,11 +198,11 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
 -d '{"password": "your-password"}' \
-https://alekeagle.me/api/killswitches # Password is required for identity reverification.
+https://cumulonimbus.link/api/killswitches # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://alekeagle.me/api/killswitches', {
+fetch('https://cumulonimbus.link/api/killswitches', {
   method: 'DELETE',
   headers: {
     Authorization:

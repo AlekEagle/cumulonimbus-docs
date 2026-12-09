@@ -55,7 +55,7 @@ All non-public endpoints will return the [`EndpointRequiresSecondFactor`](/refer
 
 ## Your First Request
 
-Making a request of any type to the API's base URL (`https://alekeagle.me/api/`) will return a JSON object with the following structure:
+Making a request of any type to the API's base URL (`https://cumulonimbus.link/api/`) will return a JSON object with the following structure:
 
 ```json
 {
@@ -64,4 +64,4 @@ Making a request of any type to the API's base URL (`https://alekeagle.me/api/`)
 }
 ```
 
-This is a simple way to check if the API is online and responding to requests and also works for the thumbnail API (`https://previews.alekeagle.me/`).
+This is a simple way to check if the API is online and responding to requests and also works for the thumbnail API (`https://previews.cumulonimbus.link/`).
