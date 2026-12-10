@@ -80,6 +80,7 @@ export default withPwa(
       nav: [
         { text: 'Home', link: '/' },
         { text: 'API', link: '/api/' },
+        { text: 'Thumbnailer', link: '/thumbnailer/' },
         { text: 'Reference', link: '/reference/' },
       ],
 
@@ -121,6 +122,10 @@ export default withPwa(
               link: '/api/utility',
             },
           ],
+        },
+        {
+          text: 'Thumbnailer',
+          link: '/thumbnailer/',
         },
         {
           text: 'Reference',
@@ -174,5 +179,8 @@ export default withPwa(
         },
       ],
     ],
+    sitemap: {
+      hostname: 'https://docs.cumulonimbus.link',
+    },
   }),
 );
