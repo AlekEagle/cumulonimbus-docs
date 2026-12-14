@@ -21,7 +21,7 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 https://cumulonimbus.link/api/users/me/2fa
 ```
 
@@ -30,7 +30,7 @@ fetch('https://cumulonimbus.link/api/users/me/2fa', {
   method: 'GET',
   headers: {
     Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
   },
 });
 ```
@@ -41,17 +41,6 @@ fetch('https://cumulonimbus.link/api/users/me/2fa', {
 
 - 200 OK
   - [List](/reference/structures#list)<[SecondFactor](/reference/structures#secondfactor)>
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [InternalServerError](/reference/errors#internalservererror)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## GET /users/:id/2fa
 
@@ -79,18 +68,21 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://cumulonimbus.link/api/users/1234567890123/2fa
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/2fa', {
-  method: 'GET',
-  headers: {
-    Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa',
+  {
+    method: 'GET',
+    headers: {
+      Authorization:
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+    },
   },
-});
+);
 ```
 
 :::
@@ -99,18 +91,8 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/2fa', {
 
 - 200 OK
   - [List](/reference/structures#list)<[SecondFactor](/reference/structures#secondfactor)>
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## GET /users/me/2fa/:id
 
@@ -132,7 +114,7 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 https://cumulonimbus.link/api/users/me/2fa/1234567890
 ```
 
@@ -141,7 +123,7 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/1234567890', {
   method: 'GET',
   headers: {
     Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
   },
 });
 ```
@@ -152,19 +134,8 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/1234567890', {
 
 - 200 OK
   - [SecondFactor](/reference/structures#secondfactor)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidSecondFactor](/reference/errors#invalidsecondfactor)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## GET /users/:uid/2fa/:id
 
@@ -191,18 +162,21 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://cumulonimbus.link/api/users/1234567890123/2fa/1234567890
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/1234567890
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/2fa/1234567890', {
-  method: 'GET',
-  headers: {
-    Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/1234567890',
+  {
+    method: 'GET',
+    headers: {
+      Authorization:
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+    },
   },
-});
+);
 ```
 
 :::
@@ -211,19 +185,9 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/2fa/1234567890', {
 
 - 200 OK
   - [SecondFactor](/reference/structures#secondfactor)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
-  - [InvalidSecondFactor](/reference/errors#invalidsecondfactor)
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
+  - [InvalidSecondFactor](/reference/errors#invalidsecondfactor)
 
 ## POST /users/me/2fa/totp
 
@@ -232,7 +196,7 @@ Begins the process of registering a new TOTP second factor for the current user.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
+- `ACCOUNT_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -255,7 +219,7 @@ This endpoint does not require any parameters.
 
 ```sh [cURL]
 curl -X POST \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password": "password"}' \
 https://cumulonimbus.link/api/users/me/2fa/totp
@@ -266,7 +230,7 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/totp', {
   method: 'POST',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({ password: 'password' }),
@@ -279,21 +243,6 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/totp', {
 
 - 200 OK
   - [SecondFactorTOTPRegistration](/reference/structures#secondfactortotpregistration)
-- 400 Bad Request
-  - [InvalidPassword](/reference/errors#invalidpassword)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## POST /users/me/2fa/totp/confirm
 
@@ -302,7 +251,7 @@ Completes the process of registering a new TOTP second factor for the current us
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
+- `ACCOUNT_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -325,7 +274,7 @@ Requests to this endpoint using a scoped session are not allowed in order to pre
 
 ```sh [cURL]
 curl -X POST \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"token": "token", "name": "name", "code": "123456"}' \
 https://cumulonimbus.link/api/users/me/2fa/totp/confirm
@@ -336,7 +285,7 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/totp/confirm', {
   method: 'POST',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({ token: 'token', name: 'name', code: '123456' }),
@@ -350,19 +299,7 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/totp/confirm', {
 - 201 Created
   - [SecondFactorRegisterSuccess](/reference/structures#secondfactorregistersuccess)
 - 400 Bad Request
-  - [MissingFields](/reference/errors#missingfields)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
+  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse) (Returned when the registration token is invalid, expired, or belongs to another user, or the TOTP code is incorrect)
 
 ## POST /users/me/2fa/webauthn
 
@@ -371,7 +308,7 @@ Begins the process of registering a new WebAuthn second factor for the current u
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
+- `ACCOUNT_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -394,7 +331,7 @@ This endpoint does not require any parameters.
 
 ```sh [cURL]
 curl -X POST \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password": "password"}' \
 https://cumulonimbus.link/api/users/me/2fa/webauthn
@@ -405,7 +342,7 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/webauthn', {
   method: 'POST',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({ password: 'password' }),
@@ -418,21 +355,6 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/webauthn', {
 
 - 200 OK
   - [SecondFactorWebAuthnRegistration](/reference/structures#secondfactorwebauthnregistration)
-- 400 Bad Request
-  - [InvalidPassword](/reference/errors#invalidpassword)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## POST /users/me/2fa/webauthn/confirm
 
@@ -441,7 +363,7 @@ Completes the process of registering a new WebAuthn second factor for the curren
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
+- `ACCOUNT_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 
@@ -465,7 +387,7 @@ Requests to this endpoint using a scoped session are not allowed in order to pre
 
 ```sh [cURL]
 curl -X POST \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"token": "token", "name": "name", "response": {}}' \
 https://cumulonimbus.link/api/users/me/2fa/webauthn/confirm
@@ -475,7 +397,7 @@ https://cumulonimbus.link/api/users/me/2fa/webauthn/confirm
 fetch('https://cumulonimbus.link/api/users/me/2fa/webauthn/confirm', {
   method: 'POST',
   headers: {
-    'Authorization': 'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+    'Authorization': 'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
@@ -493,19 +415,7 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/webauthn/confirm', {
 - 201 Created
   - [SecondFactorRegisterSuccess](/reference/structures#secondfactorregistersuccess)
 - 400 Bad Request
-  - [MissingFields](/reference/errors#missingfields)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
+  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse) (Returned when the registration token is invalid, expired, or belongs to another user, or the WebAuthn response can't be verified)
 
 ## POST /users/me/2fa/backup
 
@@ -514,7 +424,7 @@ Regenerate backup codes for the current user. You must have at least one second 
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
+- `ACCOUNT_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -537,7 +447,7 @@ This endpoint does not require any parameters.
 
 ```sh [cURL]
 curl -X POST \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password": "password"}' \
 https://cumulonimbus.link/api/users/me/2fa/backup
@@ -548,7 +458,7 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/backup', {
   method: 'POST',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({ password: 'password' }),
@@ -559,24 +469,8 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/backup', {
 
 **Responses**
 
-- 200 OK
+- 201 Created
   - [SecondFactorBackupRegisterSuccess](/reference/structures#secondfactorbackupregistersuccess)
-- 400 Bad Request
-  - [InvalidPassword](/reference/errors#invalidpassword)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## DELETE /users/me/2fa/:id
 
@@ -585,7 +479,7 @@ Deletes the specified second factor for the current user.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
+- `ACCOUNT_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -610,7 +504,7 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password": "password"}' \
 https://cumulonimbus.link/api/users/me/2fa/1234567890
@@ -621,7 +515,7 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/1234567890', {
   method: 'DELETE',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({ password: 'password' }),
@@ -633,24 +527,9 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/1234567890', {
 **Responses**
 
 - 200 OK
-  - [SecondFactorDeleteSuccess](/reference/structures#secondfactordeletesuccess)
-- 400 Bad Request
-  - [InvalidPassword](/reference/errors#invalidpassword)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
+  - [DeleteSecondFactor](/reference/successes#deletesecondfactor)
 - 404 Not Found
   - [InvalidSecondFactor](/reference/errors#invalidsecondfactor)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## DELETE /users/:uid/2fa/:id
 
@@ -681,21 +560,94 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password": "password"}' \
-https://cumulonimbus.link/api/users/1234567890123/2fa/1234567890
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/1234567890
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/2fa/1234567890', {
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/1234567890',
+  {
+    method: 'DELETE',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ password: 'password' }),
+  },
+);
+```
+
+:::
+
+**Responses**
+
+- 200 OK
+  - [DeleteSecondFactor](/reference/successes#deletesecondfactor)
+- 404 Not Found
+  - [InvalidUser](/reference/errors#invaliduser)
+  - [InvalidSecondFactor](/reference/errors#invalidsecondfactor)
+
+## DELETE /users/me/2fa
+
+Deletes the provided second factors for the current user.
+
+::: warning Kill Switch Behavior
+This endpoint is affected by the following [kill switches](/reference/#kill-switches):
+
+- `ACCOUNT_MODIFY(2)`
+
+and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
+:::
+
+::: warning Scoped Session
+Requests to this endpoint using a scoped session are not allowed in order to prevent second factors being removed without explicit user consent.
+:::
+
+::: warning Identity Reverification
+This endpoint will require you to provide your password to confirm it's you. More information can be found in the [Identity Reverification](/reference/#identity-reverification) section.
+:::
+
+::: warning Ratelimit
+This endpoint uses a ratelimit that is separate from the rest of the API. This ratelimit is `5` request(s) per `24` hour(s) per user. Requests that are responded to with error code(s) `500 Internal Server Error` do not counted towards this ratelimit.
+:::
+
+**Parameters**
+
+| Name       | Type     | Location | Required           | Description                                                       |
+| ---------- | -------- | -------- | ------------------ | ----------------------------------------------------------------- |
+| `ids`      | string[] | body     | yes                | The IDs of the second factors to delete                           |
+
+**Example Requests**
+
+::: code-group
+
+```sh [cURL]
+curl -X DELETE \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+-H "Content-Type: application/json" \
+-d '{"ids":["2eb87919-4601-48e5-af06-81472c48511a","7f552a6c-6c87-47a2-ac4b-6070660a8858"],"password":"your-password"}' \
+https://cumulonimbus.link/api/users/me/2fa
+```
+
+```js [JS Fetch]
+fetch('https://cumulonimbus.link/api/users/me/2fa', {
   method: 'DELETE',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ password: 'password' }),
+  body: JSON.stringify({
+    ids: [
+      '2eb87919-4601-48e5-af06-81472c48511a',
+      '7f552a6c-6c87-47a2-ac4b-6070660a8858',
+    ],
+    password: 'your-password',
+  }),
 });
 ```
 
@@ -704,23 +656,71 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/2fa/1234567890', {
 **Responses**
 
 - 200 OK
-  - [SecondFactorDeleteSuccess](/reference/structures#secondfactordeletesuccess)
-- 400 Bad Request
-  - [InvalidPassword](/reference/errors#invalidpassword)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
+  - [DeleteSecondFactors](/reference/successes#deletesecondfactors)
+
+## DELETE /users/:uid/2fa
+
+Deletes the specified second factors for the provided user.
+
+::: warning Non-Public Endpoint
+This endpoint is not public and requires authentication of a user with `staff` permissions.
+:::
+
+::: warning Scoped Session
+Requests to this endpoint using a scoped session require the session to have the [`STAFF_MODIFY_SECOND_FACTORS`](/reference/#session-scopes) scope.
+:::
+
+::: warning Identity Reverification
+This endpoint will require you to provide your password to confirm it's you. More information can be found in the [Identity Reverification](/reference/#identity-reverification) section.
+:::
+
+**Parameters**
+
+| Name       | Type     | Location | Required           | Description                                                       |
+| ---------- | -------- | -------- | ------------------ | ----------------------------------------------------------------- |
+| `ids`      | string[] | body     | yes                | The IDs of the second factors to delete                           |
+
+**Example Requests**
+
+::: code-group
+
+```sh [cURL]
+curl -X DELETE \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+-H "Content-Type: application/json" \
+-d '{"ids":["2eb87919-4601-48e5-af06-81472c48511a","7f552a6c-6c87-47a2-ac4b-6070660a8858"],"password":"your-password"}' \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa
+```
+
+```js [JS Fetch]
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa',
+  {
+    method: 'DELETE',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      ids: [
+        '2eb87919-4601-48e5-af06-81472c48511a',
+        '7f552a6c-6c87-47a2-ac4b-6070660a8858',
+      ],
+      password: 'your-password',
+    }),
+  },
+);
+```
+
+:::
+
+**Responses**
+
+- 200 OK
+  - [DeleteSecondFactors](/reference/successes#deletesecondfactors)
 - 404 Not Found
-  - [InvalidSecondFactor](/reference/errors#invalidsecondfactor)
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## DELETE /users/me/2fa/all
 
@@ -729,7 +729,7 @@ Deletes all second factors for the current user.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
+- `ACCOUNT_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -752,7 +752,7 @@ This endpoint does not require any parameters.
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 https://cumulonimbus.link/api/users/me/2fa/all
 ```
@@ -762,7 +762,7 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/all', {
   method: 'DELETE',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
 });
@@ -773,20 +773,7 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/all', {
 **Responses**
 
 - 200 OK
-  - [DeleteSecondFactors](/reference/structures#deletesecondfactors)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
+  - [DeleteSecondFactors](/reference/successes#deletesecondfactors)
 
 ## DELETE /users/:uid/2fa/all
 
@@ -816,20 +803,23 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
-https://cumulonimbus.link/api/users/1234567890123/2fa/all
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/all
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/2fa/all', {
-  method: 'DELETE',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/all',
+  {
+    method: 'DELETE',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
   },
-});
+);
 ```
 
 :::
@@ -837,17 +827,6 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/2fa/all', {
 **Responses**
 
 - 200 OK
-  - [DeleteSecondFactors](/reference/structures#deletesecondfactors)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
+  - [DeleteSecondFactors](/reference/successes#deletesecondfactors)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)

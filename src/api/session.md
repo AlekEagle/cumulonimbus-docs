@@ -7,7 +7,7 @@ Login to Cumulonimbus.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_LOGIN(4)`
+- `ACCOUNT_LOGIN(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -18,8 +18,6 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 
 ::: warning Identity Reverification
 This endpoint will require you to provide your password to confirm it's you. More information can found in the [Identity Reverification](/reference/#identity-reverification) section.
-
-**Username and password do NOT need to be resupplied when responding to a second factor challenge, only `rememberMe`.**
 :::
 
 **Parameters**
@@ -48,7 +46,7 @@ fetch('https://cumulonimbus.link/api/login', {
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
-    username: 'password',
+    username: 'username',
     password: 'password',
     rememberMe: true,
   }),
@@ -61,23 +59,10 @@ fetch('https://cumulonimbus.link/api/login', {
 
 - 201 Created
   - [SuccessfulAuth](/reference/structures#successfulauth)
-- 400 Bad Request
-  - [MissingFields](/reference/errors#missingfields)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
 - 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [InvalidPassword](/reference/errors#invalidpassword)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
+  - [InvalidSession](/reference/errors#invalidsession) (When logging in while already having an active session)
 - 404 Not Found
-  - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
+  - [InvalidUser](/reference/errors#invaliduser) (Returned when no account with the provided username exists, or the account is pending deletion)
 
 ## POST /users/me/sessions
 
@@ -86,8 +71,8 @@ Create a scoped session with specific scopes.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
-- `ACCOUNT_LOGIN(4)`
+- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_LOGIN(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -111,7 +96,6 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 | `name`            | string  | body     | Yes                | A friendly name to give the scoped session.                                                  |
 | `permissionFlags` | number  | body     | Yes                | The [session scopes](/reference/#session-scopes) you'd like to grant to this scoped session. |
 | `longLived`       | boolean | body     | No                 | Whether you would like this session to last 24 hours or 10 years.                            |
-| `password`        | string  | body     | Initially Required | The calling user's password. Required for identity reverification                            |
 
 **Example Requests**
 
@@ -119,7 +103,7 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X POST \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"name":"Upload Only Token", "permissionFlags": 2, "longLived": true, "password": "your-password"}' \
 https://cumulonimbus.link/api/users/me/sessions # Password is required for identity reverification.
@@ -130,7 +114,7 @@ fetch('https://cumulonimbus.link/api/users/me/sessions', {
   method: 'POST',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
@@ -149,20 +133,9 @@ fetch('https://cumulonimbus.link/api/users/me/sessions', {
 - 201 Created
   - [ScopedSessionCreate](/reference/structures#scopedsessioncreate)
 - 400 Bad Request
-  - [MissingFields](/reference/errors#missingfields)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
+  - [InvalidPermissionFlags](/reference/errors#invalidpermissionflags) (Returned when the requested scopes are negative, or include staff scopes for a non-staff user)
+- 404 Not Found
+  - [InvalidUser](/reference/errors#invaliduser) (Returned when the account is pending deletion)
 
 ## GET /users/me/sessions/:sid
 
@@ -184,7 +157,7 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 https://cumulonimbus.link/api/users/me/sessions/me
 ```
 
@@ -193,7 +166,7 @@ fetch('https://cumulonimbus.link/api/users/me/sessions/me', {
   method: 'GET',
   headers: {
     Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
   },
 });
 ```
@@ -204,19 +177,8 @@ fetch('https://cumulonimbus.link/api/users/me/sessions/me', {
 
 - 200 OK
   - [Session](/reference/structures#session)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
 - 404 Not Found
-  - [InvalidSession](/reference/errors#invalidsession)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
+  - [InvalidSession](/reference/errors#invalidsession) (Returned when the specified session doesn't exist)
 
 ## PATCH /users/me/sessions/:sid
 
@@ -239,7 +201,7 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X PATCH \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"name":"New Session Name"}' \
 https://cumulonimbus.link/api/users/me/sessions/1234567890
@@ -250,7 +212,7 @@ fetch('https://cumulonimbus.link/api/users/me/sessions/1234567890', {
   method: 'PATCH',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({ name: 'New Session Name' }),
@@ -261,19 +223,8 @@ fetch('https://cumulonimbus.link/api/users/me/sessions/1234567890', {
 
 - 200 OK
   - [Session](/reference/structures#session)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
 - 404 Not Found
-  - [InvalidSession](/reference/errors#invalidsession)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
+  - [InvalidSession](/reference/errors#invalidsession) (Returned when the specified session doesn't exist)
 
 ## GET /users/:uid/sessions/:sid
 
@@ -300,8 +251,8 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://cumulonimbus.link/api/users/1234567890123/sessions/1234567890
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/1234567890
 ```
 
 ```js [JS Fetch]
@@ -309,7 +260,7 @@ fetch('https://cumulonimbus.link/api/1234567890123/sessions/1234567890', {
   method: 'GET',
   headers: {
     Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
   },
 });
 ```
@@ -320,21 +271,9 @@ fetch('https://cumulonimbus.link/api/1234567890123/sessions/1234567890', {
 
 - 200 OK
   - [Session](/reference/structures#session)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-  - [InvalidSession](/reference/errors#invalidsession)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
+  - [InvalidSession](/reference/errors#invalidsession) (Returned when the specified session doesn't exist)
 
 ## PATCH /users/:uid/sessions/:sid
 
@@ -345,7 +284,7 @@ This endpoint is not public and requires authentication of a user with `staff` p
 :::
 
 ::: warning Scoped Session
-Requests to this endpoint using a scoped session require the session to have the [`STAFF_SESSION_MODIFY`](/reference/#session-scopes) scope.
+Requests to this endpoint using a scoped session require the session to have the [`STAFF_MODIFY_SESSIONS`](/reference/#session-scopes) scope.
 :::
 
 **Parameters**
@@ -362,22 +301,25 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X PATCH \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"name":"New Session Name"}' \
-https://cumulonimbus.link/api/users/1234567890123/sessions/1234567890
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/1234567890
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/sessions/1234567890', {
-  method: 'PATCH',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/1234567890',
+  {
+    method: 'PATCH',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ name: 'New Session Name' }),
   },
-  body: JSON.stringify({ name: 'New Session Name' }),
-});
+);
 ```
 
 :::
@@ -386,23 +328,9 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/sessions/1234567890', {
 
 - 200 OK
   - [Session](/reference/structures#session)
-- 400 Bad Request
-  - [InvalidRequest](/reference/errors#invalidrequest)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-  - [InvalidSession](/reference/errors#invalidsession)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
+  - [InvalidSession](/reference/errors#invalidsession) (Returned when the specified session doesn't exist)
 
 ## GET /users/me/sessions
 
@@ -425,7 +353,7 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 https://cumulonimbus.link/api/users/me/sessions
 ```
 
@@ -434,7 +362,7 @@ fetch('https://cumulonimbus.link/api/users/me/sessions', {
   method: 'GET',
   headers: {
     Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
   },
 });
 ```
@@ -445,17 +373,6 @@ fetch('https://cumulonimbus.link/api/users/me/sessions', {
 
 - 200 OK
   - [List](/reference/structures#list)<[Session](/reference/structures#session)>
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## GET /users/:uid/sessions
 
@@ -483,18 +400,21 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://cumulonimbus.link/api/users/1234567890123/sessions
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/sessions', {
-  method: 'GET',
-  headers: {
-    Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions',
+  {
+    method: 'GET',
+    headers: {
+      Authorization:
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+    },
   },
-});
+);
 ```
 
 :::
@@ -503,20 +423,8 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/sessions', {
 
 - 200 OK
   - [List](/reference/structures#list)<[Session](/reference/structures#session)>
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## DELETE /users/me/sessions/:sid
 
@@ -546,7 +454,7 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 https://cumulonimbus.link/api/users/me/sessions/me
 ```
 
@@ -555,7 +463,7 @@ fetch('https://cumulonimbus.link/api/users/me/sessions/me', {
   method: 'DELETE',
   headers: {
     Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
   },
 });
 ```
@@ -566,19 +474,8 @@ fetch('https://cumulonimbus.link/api/users/me/sessions/me', {
 
 - 200 OK
   - [DeleteSession](/reference/successes#deletesession)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
 - 404 Not Found
-  - [InvalidSession](/reference/errors#invalidsession)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
+  - [InvalidSession](/reference/errors#invalidsession) (Returned when the specified session doesn't exist)
 
 ## DELETE /users/:uid/sessions/:sid
 
@@ -605,18 +502,21 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://cumulonimbus.link/api/users/1234567890123/sessions/1234567890
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/1234567890
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/sessions/1234567890', {
-  method: 'DELETE',
-  headers: {
-    Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/1234567890',
+  {
+    method: 'DELETE',
+    headers: {
+      Authorization:
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+    },
   },
-});
+);
 ```
 
 :::
@@ -625,21 +525,9 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/sessions/1234567890', {
 
 - 200 OK
   - [DeleteSession](/reference/successes#deletesession)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-  - [InvalidSession](/reference/errors#invalidsession)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
+  - [InvalidSession](/reference/errors#invalidsession) (Returned when the specified session doesn't exist)
 
 ## DELETE /users/me/sessions
 
@@ -669,7 +557,7 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"ids":["me", "1234567890"]}' \
 https://cumulonimbus.link/api/users/me/sessions
@@ -680,7 +568,7 @@ fetch('https://cumulonimbus.link/api/users/me/sessions', {
   method: 'DELETE',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({ ids: ['me', '1234567890'] }),
@@ -693,20 +581,6 @@ fetch('https://cumulonimbus.link/api/users/me/sessions', {
 
 - 200 OK
   - [DeleteSessions](/reference/successes#deletesessions)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-- 404 Not Found
-  - [InvalidUser](/reference/errors#invaliduser)
-  - [InvalidSession](/reference/errors#invalidsession)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## DELETE /users/:uid/sessions
 
@@ -733,22 +607,25 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"ids":["1234567890"]}' \
-https://cumulonimbus.link/api/users/1234567890123/sessions
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/sessions', {
-  method: 'DELETE',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions',
+  {
+    method: 'DELETE',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ ids: ['1234567890'] }),
   },
-  body: JSON.stringify({ ids: ['1234567890'] }),
-});
+);
 ```
 
 :::
@@ -757,19 +634,8 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/sessions', {
 
 - 200 OK
   - [DeleteSessions](/reference/successes#deletesessions)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-  - [InvalidSession](/reference/errors#invalidsession)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## DELETE /users/me/sessions/all
 
@@ -799,7 +665,7 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 https://cumulonimbus.link/api/users/me/sessions/all?include-self=true
 ```
 
@@ -808,7 +674,7 @@ fetch('https://cumulonimbus.link/api/users/me/sessions/all?include-self=true', {
   method: 'DELETE',
   headers: {
     Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
   },
 });
 ```
@@ -819,17 +685,6 @@ fetch('https://cumulonimbus.link/api/users/me/sessions/all?include-self=true', {
 
 - 200 OK
   - [DeleteSessions](/reference/successes#deletesessions)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## DELETE /users/:uid/sessions/all
 
@@ -841,6 +696,10 @@ This endpoint is not public and requires authentication of a user with `staff` p
 
 ::: warning Scoped Session
 Requests to this endpoint using a scoped session require the session to have the [`STAFF_MODIFY_SESSIONS`](/reference/#session-scopes) scope.
+:::
+
+::: warning Identity Reverification
+This endpoint will require you to provide your password to confirm it's you. More information can found in the [Identity Reverification](/reference/#identity-reverification) section.
 :::
 
 **Parameters**
@@ -855,18 +714,21 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://cumulonimbus.link/api/users/1234567890123/sessions/all
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/all
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/sessions/all', {
-  method: 'DELETE',
-  headers: {
-    Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/all',
+  {
+    method: 'DELETE',
+    headers: {
+      Authorization:
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+    },
   },
-});
+);
 ```
 
 :::
@@ -875,17 +737,5 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/sessions/all', {
 
 - 200 OK
   - [DeleteSessions](/reference/successes#deletesessions)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [Ratelimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)

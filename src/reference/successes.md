@@ -106,6 +106,24 @@ interface SendVerificationEmail {
 }
 ```
 
+## SendPasswordReset
+
+```ts
+interface SendPasswordReset {
+  code: 'SEND_PASSWORD_RESET_SUCCESS';
+  message: 'Password Reset Successfully Sent';
+}
+```
+
+## PasswordReset
+
+```ts
+interface PasswordReset {
+  code: 'PASSWORD_RESET_SUCCESS';
+  message: 'Password Successfully Reset';
+}
+```
+
 ## VerifyEmail
 
 ```ts

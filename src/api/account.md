@@ -7,8 +7,8 @@ Register a new user.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_CREATE(0)`
-- `ACCOUNT_EMAIL_VERIFY(3)`
+- `ACCOUNT_CREATE(1)`
+- `ACCOUNT_EMAIL_VERIFY(4)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -59,19 +59,12 @@ fetch('https://cumulonimbus.link/api/register', {
 - 201 Created
   - [SuccessfulAuth](/reference/structures#successfulauth)
 - 400 Bad Request
-  - [MissingFields](/reference/errors#missingfields)
   - [InvalidUsername](/reference/errors#invalidusername)
   - [InvalidEmail](/reference/errors#invalidemail)
 - 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
+  - [InvalidSession](/reference/errors#invalidsession) (When creating a new account while already having an active session)
 - 409 Conflict
   - [UserExists](/reference/errors#userexists)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## GET /users
 
@@ -98,7 +91,7 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 https://cumulonimbus.link/api/users
 ```
 
@@ -107,7 +100,7 @@ fetch('https://cumulonimbus.link/api/users', {
   method: 'GET',
   headers: {
     Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
   },
 });
 ```
@@ -118,16 +111,6 @@ fetch('https://cumulonimbus.link/api/users', {
 
 - 200 OK
   - [List](/reference/structures#list)<[User](/reference/structures#user)>
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## GET /users/me
 
@@ -147,7 +130,7 @@ There are no parameters for this endpoint.
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 https://cumulonimbus.link/api/users/me
 ```
 
@@ -156,7 +139,7 @@ fetch('https://cumulonimbus.link/api/users/me', {
   method: 'GET',
   headers: {
     Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
   },
 });
 ```
@@ -167,17 +150,6 @@ fetch('https://cumulonimbus.link/api/users/me', {
 
 - 200 OK
   - [User](/reference/structures#user)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## GET /users/:id
 
@@ -203,18 +175,21 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://cumulonimbus.link/api/users/1234567890123
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123', {
-  method: 'GET',
-  headers: {
-    Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99',
+  {
+    method: 'GET',
+    headers: {
+      Authorization:
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+    },
   },
-});
+);
 ```
 
 :::
@@ -223,18 +198,8 @@ fetch('https://cumulonimbus.link/api/users/1234567890123', {
 
 - 200 OK
   - [User](/reference/structures#user)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## PUT /users/me/username
 
@@ -243,7 +208,7 @@ Updates the current user's username.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
+- `ACCOUNT_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -265,7 +230,6 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 | Name       | Type   | Location | Required           | Description                                                            |
 | ---------- | ------ | -------- | ------------------ | ---------------------------------------------------------------------- |
 | `username` | string | body     | Yes                | The user's new username. Must be between 1 and 64 characters in length |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification      |
 
 **Example Requests**
 
@@ -273,7 +237,7 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 
 ```sh [cURL]
 curl -X PUT \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"username": "alekeagle", "password": "your-password"}' \
 https://cumulonimbus.link/api/users/me/username # Password is required for identity reverification.
@@ -284,7 +248,7 @@ fetch('https://cumulonimbus.link/api/users/me/username', {
   method: 'PUT',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
@@ -302,22 +266,8 @@ fetch('https://cumulonimbus.link/api/users/me/username', {
   - [User](/reference/structures#user)
 - 400 Bad Request
   - [InvalidUsername](/reference/errors#invalidusername)
-  - [MissingFields](/reference/errors#missingfields)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 409 Conflict
   - [UserExists](/reference/errors#userexists)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## PUT /users/:id/username
 
@@ -341,7 +291,6 @@ This endpoint will require you to provide at least your password to confirm it's
 | ---------- | ------ | -------- | ------------------ | ---------------------------------------------------------------------- |
 | `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                        |
 | `username` | string | body     | Yes                | The user's new username. Must be between 1 and 64 characters in length |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification      |
 
 **Example Requests**
 
@@ -349,25 +298,28 @@ This endpoint will require you to provide at least your password to confirm it's
 
 ```sh [cURL]
 curl -X PUT \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"username": "alekeagle", "password": "your-password"}' \
-https://cumulonimbus.link/api/users/1234567890123/username
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/username
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/username', {
-  method: 'PUT',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/username',
+  {
+    method: 'PUT',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      username: 'alekeagle',
+      password: 'your-password', // Required for identity reverification.
+    }),
   },
-  body: JSON.stringify({
-    username: 'alekeagle',
-    password: 'your-password', // Required for identity reverification.
-  }),
-});
+);
 ```
 
 :::
@@ -378,23 +330,10 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/username', {
   - [User](/reference/structures#user)
 - 400 Bad Request
   - [InvalidUsername](/reference/errors#invalidusername)
-  - [MissingFields](/reference/errors#missingfields)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
 - 409 Conflict
   - [UserExists](/reference/errors#userexists)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## PUT /users/me/email
 
@@ -403,8 +342,8 @@ Updates the current user's email. You will need to verify your new email address
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
-- `ACCOUNT_EMAIL_VERIFY(3)`
+- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_EMAIL_VERIFY(4)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -426,7 +365,6 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 | Name       | Type   | Location | Required           | Description                                                       |
 | ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
 | `email`    | string | body     | Yes                | The user's new email. Must be a valid email address               |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification |
 
 **Example Requests**
 
@@ -434,7 +372,7 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 
 ```sh [cURL]
 curl -X PUT \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"email": "waycoolemail@waycooldomain.biz", "password": "your-password"}' \
 https://cumulonimbus.link/api/users/me/email # Password is required for identity reverification.
@@ -445,7 +383,7 @@ fetch('https://cumulonimbus.link/api/users/me/email', {
   method: 'PUT',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
@@ -463,22 +401,8 @@ fetch('https://cumulonimbus.link/api/users/me/email', {
   - [User](/reference/structures#user)
 - 400 Bad Request
   - [InvalidEmail](/reference/errors#invalidemail)
-  - [MissingFields](/reference/errors#missingfields)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 409 Conflict
   - [UserExists](/reference/errors#userexists)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## PUT /users/:id/email
 
@@ -502,7 +426,6 @@ This endpoint will require you to provide at least your password to confirm it's
 | ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
 | `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
 | `email`    | string | body     | Yes                | The user's new email. Must be a valid email address               |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification |
 
 **Example Requests**
 
@@ -510,25 +433,28 @@ This endpoint will require you to provide at least your password to confirm it's
 
 ```sh [cURL]
 curl -X PUT \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"email": "waycoolemail@waycooldomain.biz", "password": "your-password"}' \
-https://cumulonimbus.link/api/users/1234567890123/email # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/email # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/email', {
-  method: 'PUT',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/email',
+  {
+    method: 'PUT',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      email: 'waycoolemail@waycooldomain.biz',
+      password: 'your-password', // Required for identity reverification.
+    }),
   },
-  body: JSON.stringify({
-    email: 'waycoolemail@waycooldomain.biz',
-    password: 'your-password', // Required for identity reverification.
-  }),
-});
+);
 ```
 
 :::
@@ -539,23 +465,10 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/email', {
   - [User](/reference/structures#user)
 - 400 Bad Request
   - [InvalidEmail](/reference/errors#invalidemail)
-  - [MissingFields](/reference/errors#missingfields)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
 - 409 Conflict
   - [UserExists](/reference/errors#userexists)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## PUT /users/me/verify
 
@@ -564,10 +477,14 @@ Verifies a user's email using the token sent to their email.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
-- `ACCOUNT_EMAIL_VERIFY(3)`
+- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_EMAIL_VERIFY(4)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
+:::
+
+::: warning Scoped Session
+Requests to this endpoint using a scoped session require the session to have the [`ACCOUNT_MODIFY`](/reference/#session-scopes) scope.
 :::
 
 **Parameters**
@@ -582,7 +499,7 @@ and will fail with the error [ServiceUnavailable](/reference/errors#serviceunava
 
 ```sh [cURL]
 curl -X PUT \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"token": "1234567890123456789012345678901234567890123456789012345678901234"}' \
 https://cumulonimbus.link/api/users/me/verify
@@ -593,7 +510,7 @@ fetch('https://cumulonimbus.link/api/users/me/verify', {
   method: 'PUT',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
@@ -610,17 +527,9 @@ fetch('https://cumulonimbus.link/api/users/me/verify', {
   - [VerifyEmail](/reference/successes#verifyemail)
 - 400 Bad Request
   - [InvalidVerificationToken](/reference/errors#invalidverificationtoken)
-  - [MissingFields](/reference/errors#missingfields)
   - [EmailAlreadyVerified](/reference/errors#emailalreadyverified)
 - 403 Forbidden
-  - [Banned](/reference/errors#banned)
-  - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
+  - [InvalidUser](/reference/errors#invaliduser) (The verification token provided doesn't belong to the authenticated user)
 
 ## PUT /users/:id/verify
 
@@ -643,7 +552,6 @@ This endpoint will require you to provide at least your password to confirm it's
 | Name       | Type   | Location | Required           | Description                                                       |
 | ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
 | `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification |
 
 **Example Requests**
 
@@ -651,24 +559,27 @@ This endpoint will require you to provide at least your password to confirm it's
 
 ```sh [cURL]
 curl -X PUT \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password": "your-password"}' \
-https://cumulonimbus.link/api/users/1234567890123/verify # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/verify # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/verify', {
-  method: 'PUT',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/verify',
+  {
+    method: 'PUT',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      password: 'your-password', // Required for identity reverification.
+    }),
   },
-  body: JSON.stringify({
-    password: 'your-password', // Required for identity reverification.
-  }),
-});
+);
 ```
 
 :::
@@ -679,20 +590,8 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/verify', {
   - [User](/reference/structures#user)
 - 400 Bad Request
   - [EmailAlreadyVerified](/reference/errors#emailalreadyverified)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## DELETE /users/:id/verify
 
@@ -715,7 +614,6 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 | Name       | Type   | Location | Required           | Description                                                       |
 | ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
 | `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification |
 
 **Example Requests**
 
@@ -723,24 +621,27 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password": "your-password"}' \
-https://cumulonimbus.link/api/users/1234567890123/verify # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/verify # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/verify', {
-  method: 'DELETE',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/verify',
+  {
+    method: 'DELETE',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      password: 'your-password', // Required for identity reverification.
+    }),
   },
-  body: JSON.stringify({
-    password: 'your-password', // Required for identity reverification.
-  }),
-});
+);
 ```
 
 :::
@@ -751,20 +652,8 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/verify', {
   - [User](/reference/structures#user)
 - 400 Bad Request
   - [EmailNotVerified](/reference/errors#emailnotverified)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## GET /users/me/verify
 
@@ -777,8 +666,8 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
-- `ACCOUNT_EMAIL_VERIFY(3)`
+- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_EMAIL_VERIFY(4)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -797,7 +686,7 @@ There are no parameters for this endpoint.
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 https://cumulonimbus.link/api/users/me/verify
 ```
 
@@ -806,7 +695,7 @@ fetch('https://cumulonimbus.link/api/users/me/verify', {
   method: 'GET',
   headers: {
     Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
   },
 });
 ```
@@ -819,17 +708,6 @@ fetch('https://cumulonimbus.link/api/users/me/verify', {
   - [SendVerificationEmail](/reference/successes#sendverificationemail)
 - 400 Bad Request
   - [EmailAlreadyVerified](/reference/errors#emailalreadyverified)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## GET /users/:id/verify
 
@@ -855,18 +733,21 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X GET \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
-https://cumulonimbus.link/api/users/1234567890123/verify
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/verify
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/verify', {
-  method: 'GET',
-  headers: {
-    Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/verify',
+  {
+    method: 'GET',
+    headers: {
+      Authorization:
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+    },
   },
-});
+);
 ```
 
 :::
@@ -877,17 +758,8 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/verify', {
   - [SendVerificationEmail](/reference/successes#sendverificationemail)
 - 400 Bad Request
   - [EmailAlreadyVerified](/reference/errors#emailalreadyverified)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## PUT /users/me/password
 
@@ -896,7 +768,7 @@ Updates the current user's password.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
+- `ACCOUNT_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -915,11 +787,9 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 
 **Parameters**
 
-| Name                 | Type   | Location | Required           | Description                                                                        |
-| -------------------- | ------ | -------- | ------------------ | ---------------------------------------------------------------------------------- |
-| `password`           | string | body     | Initially Required | The calling user's password. Required for identity reverification                  |
-| `newPassword`        | string | body     | Yes                | The user's new password. Must be no more than 64 characters in length              |
-| `confirmNewPassword` | string | body     | Yes                | The user's new password confirmation. Must be no more than 64 characters in length |
+| Name          | Type   | Location | Required           | Description                                                       |
+| ------------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
+| `newPassword` | string | body     | Yes                | The user's new password. Must be no more than 72 bytes in length  |
 
 **Example Requests**
 
@@ -927,9 +797,9 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 
 ```sh [cURL]
 curl -X PUT \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
--d '{ "password": "your-password", "newPassword": "password1", "confirmNewPassword": "password1"}' \
+-d '{ "password": "your-password", "newPassword": "password1"}' \
 https://cumulonimbus.link/api/users/me/password # Password is required for identity reverification.
 ```
 
@@ -938,13 +808,12 @@ fetch('https://cumulonimbus.link/api/users/me/password', {
   method: 'PUT',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
     password: 'your-password', // Required for identity reverification.
     newPassword: 'password1',
-    confirmNewPassword: 'password1',
   }),
 });
 ```
@@ -955,22 +824,6 @@ fetch('https://cumulonimbus.link/api/users/me/password', {
 
 - 200 OK
   - [User](/reference/structures#user)
-- 400 Bad Request
-  - [InvalidPassword](/reference/errors#invalidpassword)
-  - [MissingFields](/reference/errors#missingfields)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## PUT /users/:id/password
 
@@ -990,12 +843,10 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 **Parameters**
 
-| Name                 | Type   | Location | Required           | Description                                                                        |
-| -------------------- | ------ | -------- | ------------------ | ---------------------------------------------------------------------------------- |
-| `id`                 | string | path     | Yes                | The [User's ID](/api/#user-ids)                                                    |
-| `password`           | string | body     | Initially Required | The calling user's password. Required for identity reverification                  |
-| `newPassword`        | string | body     | Yes                | The user's new password. Must be no more than 64 characters in length              |
-| `confirmNewPassword` | string | body     | Yes                | The user's new password confirmation. Must be no more than 64 characters in length |
+| Name          | Type   | Location | Required           | Description                                                       |
+| ------------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
+| `id`          | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
+| `newPassword` | string | body     | Yes                | The user's new password. Must be no more than 72 bytes in length  |
 
 **Example Requests**
 
@@ -1003,26 +854,28 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X PUT \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
--d '{ "password": "your-password", "newPassword": "password1", "confirmNewPassword": "password1"}' \
-https://cumulonimbus.link/api/users/1234567890123/password # Password is required for identity reverification.
+-d '{ "password": "your-password", "newPassword": "password1"}' \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/password # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/password', {
-  method: 'PUT',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/password',
+  {
+    method: 'PUT',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      password: 'your-password', // Required for identity reverification.
+      newPassword: 'password1',
+    }),
   },
-  body: JSON.stringify({
-    password: 'your-password', // Required for identity reverification.
-    newPassword: 'password1',
-    confirmNewPassword: 'password1',
-  }),
-});
+);
 ```
 
 :::
@@ -1031,23 +884,8 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/password', {
 
 - 200 OK
   - [User](/reference/structures#user)
-- 400 Bad Request
-  - [InvalidPassword](/reference/errors#invalidpassword)
-  - [MissingFields](/reference/errors#missingfields)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## PUT /users/:id/staff
 
@@ -1070,7 +908,6 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 | Name       | Type   | Location | Required           | Description                                                       |
 | ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
 | `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification |
 
 **Example Requests**
 
@@ -1078,24 +915,27 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X PUT \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password": "your-password"}' \
-https://cumulonimbus.link/api/users/1234567890123/staff # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/staff # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/staff', {
-  method: 'PUT',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/staff',
+  {
+    method: 'PUT',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      password: 'your-password', // Required for identity reverification.
+    }),
   },
-  body: JSON.stringify({
-    password: 'your-password', // Required for identity reverification.
-  }),
-});
+);
 ```
 
 :::
@@ -1105,23 +945,9 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/staff', {
 - 200 OK
   - [User](/reference/structures#user)
 - 400 Bad Request
-  - [MissingFields](/reference/errors#missingfields)
-  - [UserRequiresSecondFactor](/reference/errors#userrequiressecondfactor)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [InvalidPassword](/reference/errors#invalidpassword)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
+  - [UserRequiresSecondFactor](/reference/errors#userrequiressecondfactor) (Returned specifically when the user being promoted is required to have at least one second factor enrolled on their account)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## DELETE /users/:id/staff
 
@@ -1144,7 +970,6 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 | Name       | Type   | Location | Required           | Description                                                       |
 | ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
 | `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification |
 
 **Example Requests**
 
@@ -1152,24 +977,27 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password": "your-password"}' \
-https://cumulonimbus.link/api/users/1234567890123/staff # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/staff # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/staff', {
-  method: 'DELETE',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/staff',
+  {
+    method: 'DELETE',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      password: 'your-password', // Required for identity reverification.
+    }),
   },
-  body: JSON.stringify({
-    password: 'your-password', // Required for identity reverification.
-  }),
-});
+);
 ```
 
 :::
@@ -1178,23 +1006,8 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/staff', {
 
 - 200 OK
   - [User](/reference/structures#user)
-- 400 Bad Request
-  - [MissingFields](/reference/errors#missingfields)
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-  - [InvalidPassword](/reference/errors#invalidpassword)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## PUT /users/:id/ban
 
@@ -1218,7 +1031,6 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 | ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
 | `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
 | `reason`   | string | body     | Yes                | The reason for banning the user's account.                        |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification |
 
 **Example Requests**
 
@@ -1226,25 +1038,28 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X PUT \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"reason":"Hurt my feel goods :(", "password":"your-password"}' \
-https://cumulonimbus.link/api/users/1234567890123/ban # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/ban # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/ban', {
-  method: 'PUT',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/ban',
+  {
+    method: 'PUT',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      reason: 'Hurt my feel goods :(',
+      password: 'your-password', // Required for identity reverification.
+    }),
   },
-  body: JSON.stringify({
-    reason: 'Hurt my feel goods :(',
-    password: 'your-password', // Required for identity reverification.
-  }),
-});
+);
 ```
 
 :::
@@ -1253,21 +1068,8 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/ban', {
 
 - 200 OK
   - [User](/reference/structures#user)
-- 400 Bad Request
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## DELETE /users/:id/ban
 
@@ -1290,7 +1092,6 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 | Name       | Type   | Location | Required           | Description                                                       |
 | ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
 | `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification |
 
 **Example Requests**
 
@@ -1298,24 +1099,27 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password":"your-password"}' \
-https://cumulonimbus.link/api/users/1234567890123/ban # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/ban # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/ban', {
-  method: 'DELETE',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/ban',
+  {
+    method: 'DELETE',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      password: 'your-password', // Required for identity reverification.
+    }),
   },
-  body: JSON.stringify({
-    password: 'your-password', // Required for identity reverification.
-  }),
-});
+);
 ```
 
 :::
@@ -1324,20 +1128,8 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/ban', {
 
 - 200 OK
   - [User](/reference/structures#user)
-- 400 Bad Request
-  - [InvalidSecondFactorResponse](/reference/errors#invalidsecondfactorresponse)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## PUT /users/me/domain
 
@@ -1346,7 +1138,7 @@ Updates the current user's domain.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(1)`
+- `ACCOUNT_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -1372,7 +1164,7 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X PUT \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"domain": "example.com", "subdomain": "this-is-an"}' \
 https://cumulonimbus.link/api/users/me/domain
@@ -1383,7 +1175,7 @@ fetch('https://cumulonimbus.link/api/users/me/domain', {
   method: 'PUT',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
@@ -1402,20 +1194,9 @@ fetch('https://cumulonimbus.link/api/users/me/domain', {
 - 400 Bad Request
   - [SubdomainTooLong](/reference/errors#subdomaintoolong)
   - [SubdomainNotAllowed](/reference/errors#subdomainnotallowed)
-  - [MissingFields](/reference/errors#missingfields)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
+  - [InvalidSubdomain](/reference/errors#invalidsubdomain)
 - 404 Not Found
   - [InvalidDomain](/reference/errors#invaliddomain)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## PUT /users/:id/domain
 
@@ -1443,25 +1224,28 @@ Requests to this endpoint using a scoped session require the session to have the
 
 ```sh [cURL]
 curl -X PUT \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"domain": "example.com", "subdomain": "this-is-an"}' \
-https://cumulonimbus.link/api/users/1234567890123/domain
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/domain
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123/domain', {
-  method: 'PUT',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/domain',
+  {
+    method: 'PUT',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      domain: 'example.com',
+      subdomain: 'this-is-an',
+    }),
   },
-  body: JSON.stringify({
-    domain: 'example.com',
-    subdomain: 'this-is-an',
-  }),
-});
+);
 ```
 
 :::
@@ -1473,29 +1257,18 @@ fetch('https://cumulonimbus.link/api/users/1234567890123/domain', {
 - 400 Bad Request
   - [SubdomainTooLong](/reference/errors#subdomaintoolong)
   - [SubdomainNotAllowed](/reference/errors#subdomainnotallowed)
-  - [MissingFields](/reference/errors#missingfields)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidDomain](/reference/errors#invaliddomain)
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## DELETE /users/me
 
-Deletes the current user.
+Deletes the current user. Once the deletion is queued it cannot be undone and the user's account will be permanently removed.
 
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_DELETE(2)`
+- `ACCOUNT_DELETE(3)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -1510,9 +1283,7 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                       |
-| ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification |
+There are no parameters for this endpoint.
 
 **Example Requests**
 
@@ -1520,7 +1291,7 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password": "your-password"}' \
 https://cumulonimbus.link/api/users/me
@@ -1531,7 +1302,7 @@ fetch('https://cumulonimbus.link/api/users/me', {
   method: 'DELETE',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
@@ -1546,21 +1317,6 @@ fetch('https://cumulonimbus.link/api/users/me', {
 
 - 202 Accepted
   - [DeleteUser](/reference/successes#deleteuser)
-- 400 Bad Request
-  - [MissingFields](/reference/errors#missingfields)
-  - [InvalidPassword](/reference/errors#invalidpassword)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
-- 503 Service Unavailable
-  - [ServiceUnavailable](/reference/errors#serviceunavailable)
 
 ## DELETE /users/:id
 
@@ -1583,7 +1339,6 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 | Name       | Type   | Location | Required           | Description                                                       |
 | ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
 | `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification |
 
 **Example Requests**
 
@@ -1591,25 +1346,28 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"username": "alekeagle", "password": "password"}' \
-https://cumulonimbus.link/api/users/1234567890123 # Password is required for identity reverification.
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99 # Password is required for identity reverification.
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/1234567890123', {
-  method: 'DELETE',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99',
+  {
+    method: 'DELETE',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      username: 'alekeagle',
+      password: 'password', // Required for identity reverification.
+    }),
   },
-  body: JSON.stringify({
-    username: 'alekeagle',
-    password: 'password', // Required for identity reverification.
-  }),
-});
+);
 ```
 
 :::
@@ -1618,22 +1376,8 @@ fetch('https://cumulonimbus.link/api/users/1234567890123', {
 
 - 202 Accepted
   - [DeleteUser](/reference/successes#deleteuser)
-- 400 Bad Request
-  - [MissingFields](/reference/errors#missingfields)
-  - [InvalidPassword](/reference/errors#invalidpassword)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)
 
 ## DELETE /users
 
@@ -1653,10 +1397,9 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                       |
-| ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `ids`      | string | body     | Yes                | An array of [User IDs](/api/#user-ids)                            |
-| `password` | string | body     | Initially Required | The calling user's password. Required for identity reverification |
+| Name       | Type     | Location | Required           | Description                                                       |
+| ---------- | -------- | -------- | ------------------ | ----------------------------------------------------------------- |
+| `ids`      | string[] | body     | Yes                | An array of [User IDs](/api/#user-ids)                            |
 
 **Example Requests**
 
@@ -1664,9 +1407,9 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 ```sh [cURL]
 curl -X DELETE \
--H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q" \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
--d '{"ids": ["1647015028626", "1647015028626"], "password": "your-password"}' \
+-d '{"ids": ["5b1b7805-345e-42a9-9195-e5f270856a99", "5b1b7805-345e-42a9-9195-e5f270856a99"], "password": "your-password"}' \
 https://cumulonimbus.link/api/users # Password is required for identity reverification.
 ```
 
@@ -1675,11 +1418,14 @@ fetch('https://cumulonimbus.link/api/users', {
   method: 'DELETE',
   headers: {
     'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiVGhlIGV4YW1wbGUgdG9rZW4gZm9yIGRvY3MuYWxla2VhZ2xlLm1lIiwic3ViIjoiMTY0NzAxNTAyODYyNiIsImlhdCI6MTY4NzA2NzYxNCwiZXhwIjoyMDAyNjQzNjE0fQ.qAwhjhtGT56iAI52EsdVYcaTjmLPeR51TALkJ1CwRlfyDHwrsOTzAe8Y3za_tJqkvSaohwQq4cD7lZbTzMSw8Q',
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
   body: JSON.stringify({
-    ids: ['1647015028626', '1647015028626'],
+    ids: [
+      '5b1b7805-345e-42a9-9195-e5f270856a99',
+      '5b1b7805-345e-42a9-9195-e5f270856a99',
+    ],
     password: 'your-password', // Required for identity reverification.
   }),
 });
@@ -1691,17 +1437,5 @@ fetch('https://cumulonimbus.link/api/users', {
 
 - 202 Accepted
   - [DeleteUsers](/reference/successes#deleteusers)
-- 400 Bad Request
-  - [MissingFields](/reference/errors#missingfields)
+- 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser)
-- 401 Unauthorized
-  - [InvalidSession](/reference/errors#invalidsession)
-  - [SecondFactorChallengeRequired](/reference/errors#secondfactorchallengerequired)
-  - [EndpointRequiresSecondFactor](/reference/errors#endpointrequiressecondfactor)
-- 403 Forbidden
-  - [InsufficientPermissions](/reference/errors#insufficientpermissions)
-  - [Banned](/reference/errors#banned)
-- 429 Too Many Requests
-  - [RateLimited](/reference/errors#ratelimited)
-- 500 Internal Server Error
-  - [Internal](/reference/errors#internal)

@@ -94,6 +94,10 @@ export default withPwa(
               link: '/api/account',
             },
             {
+              text: 'Account Recovery',
+              link: '/api/accountrecovery',
+            },
+            {
               text: 'Domain',
               link: '/api/domain',
             },

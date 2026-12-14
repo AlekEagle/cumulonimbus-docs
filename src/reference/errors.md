@@ -92,7 +92,7 @@ interface SecondFactorChallengeRequired {
   code: 'SECOND_FACTOR_CHALLENGE_REQUIRED_ERROR';
   message: 'Second Factor Challenge Required';
   token: string;
-  exp: number;
+  exp: string;
   types: ('totp' | 'webauthn' | 'backup')[];
   challenge: PublicKeyCredentialRequestOptionsJSON; // Only present if one of the available types is 'webauthn'.
 }
@@ -113,6 +113,33 @@ interface InvalidPassword {
 interface InvalidEmail {
   code: 'INVALID_EMAIL_ERROR';
   message: 'Invalid Email';
+}
+```
+
+## EmailNotVerified
+
+```ts
+interface EmailNotVerified {
+  code: 'EMAIL_NOT_VERIFIED_ERROR';
+  message: 'Email Not Verified';
+}
+```
+
+## EmailAlreadyVerified
+
+```ts
+interface EmailAlreadyVerified {
+  code: 'EMAIL_ALREADY_VERIFIED_ERROR';
+  message: 'Email Already Verified';
+}
+```
+
+## InvalidVerificationToken
+
+```ts
+interface InvalidVerificationToken {
+  code: 'INVALID_VERIFICATION_TOKEN_ERROR';
+  message: 'Invalid Verification Token';
 }
 ```
 
@@ -167,6 +194,24 @@ interface InvalidInstruction {
 interface InvalidLogLevel {
   code: 'INVALID_LOGLEVEL_ERROR';
   message: 'Invalid LogLevel';
+}
+```
+
+## InvalidPermissionFlags
+
+```ts
+interface InvalidPermissionFlags {
+  code: 'INVALID_PERMISSION_FLAGS_ERROR';
+  message: 'Invalid Permission Flags';
+}
+```
+
+## InvalidSubdomain
+
+```ts
+interface InvalidSubdomain {
+  code: 'INVALID_SUBDOMAIN_ERROR';
+  message: 'Invalid Subdomain';
 }
 ```
 

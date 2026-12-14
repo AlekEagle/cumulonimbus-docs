@@ -26,9 +26,10 @@ interface User {
   email: string; // Omitted in List<T>
   staff: boolean; // Omitted in List<T>
   domain: string; // Omitted in List<T>
-  subdomain?: string; // Omitted in List<T>
-  verifiedAt?: TimestampString; // Omitted in List<T>
-  bannedAt?: TimestampString; // Omitted in List<T>
+  subdomain: string | null; // Omitted in List<T>
+  verifiedAt: TimestampString | null; // Omitted in List<T>
+  twoFactorBackupCodeUsedAt: TimestampString | null; // Omitted in List<T>
+  bannedAt: TimestampString | null; // Omitted in List<T>
   createdAt: TimestampString; // Omitted in List<T>
   updatedAt: TimestampString; // Omitted in List<T>
 }
@@ -42,7 +43,7 @@ interface Session {
   name: string;
   exp: TimestampString; // Omitted in List<T>
   permissionFlags: number | null; // Omitted in List<T>
-  usedAt: TimestampString; // Omitted in List<T>
+  usedAt: TimestampString | null; // Omitted in List<T>
   createdAt: TimestampString; // Omitted in List<T>
   updatedAt: TimestampString; // Omitted in List<T>
 }
@@ -128,7 +129,7 @@ interface SuccessfulAuth {
 ```ts
 interface File {
   id: string;
-  name: string;
+  name: string | null;
   createdAt: TimestampString; // Omitted in List<T>
   updatedAt: TimestampString; // Omitted in List<T>
   userID: string; // Omitted in List<T>
@@ -165,6 +166,7 @@ interface SecondFactor {
   type: 'totp' | 'webauthn'; // Omitted in List<T>
   createdAt: TimestampString; // Omitted in List<T>
   updatedAt: TimestampString; // Omitted in List<T>
+  usedAt: TimestampString | null; // Omitted in List<T>
 }
 ```
 
@@ -208,7 +210,7 @@ interface SecondFactorRegisterSuccess {
   id: string;
   name: string;
   type: 'totp' | 'webauthn';
-  backupCodes?: string[];
+  codes?: string[];
 }
 ```
 
