@@ -149,6 +149,10 @@ export default withPwa(
             },
           ],
         },
+        {
+          text: 'License',
+          link: '/license',
+        },
       ],
 
       socialLinks: [
@@ -163,6 +167,8 @@ export default withPwa(
       ],
       footer: {
         message: 'Made with ❤️ by Alek Evans (AlekEagle)',
+        copyright:
+          'Docs licensed under <a href="/license">CC BY-SA 4.0</a>, code examples under <a href="/license">0BSD</a>.',
       },
     },
     srcDir: 'src',
