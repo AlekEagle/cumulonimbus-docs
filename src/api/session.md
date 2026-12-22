@@ -4,10 +4,14 @@
 
 Login to Cumulonimbus.
 
+::: info Email Notifications
+This endpoint can send a new login email once the login completes (including after a second factor challenge) if the [`NEW_LOGIN`](/reference/#email-preferences) notification preference is enabled. It includes a **lockdown link**.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_LOGIN(5)`
+- `ACCOUNT_LOGIN(8)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -61,6 +65,8 @@ fetch('https://cumulonimbus.link/api/login', {
   - [SuccessfulAuth](/reference/structures#successfulauth)
 - 401 Unauthorized
   - [InvalidSession](/reference/errors#invalidsession) (When logging in while already having an active session)
+- 403 Forbidden
+  - [PasswordResetRequired](/reference/errors#passwordresetrequired) (Returned when the account has been locked down a password reset is required)
 - 404 Not Found
   - [InvalidUser](/reference/errors#invaliduser) (Returned when no account with the provided username exists, or the account is pending deletion)
 
@@ -68,11 +74,15 @@ fetch('https://cumulonimbus.link/api/login', {
 
 Create a scoped session with specific scopes.
 
+::: info Email Notifications
+This endpoint can send a new scoped session email if the [`NEW_SCOPED_SESSION`](/reference/#email-preferences) notification preference is enabled. It includes a **lockdown link**.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
-- `ACCOUNT_LOGIN(5)`
+- `ACCOUNT_MODIFY(5)`
+- `ACCOUNT_LOGIN(8)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -91,11 +101,11 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 **Parameters**
 
-| Name              | Type    | Location | Required           | Description                                                                                  |
-| ----------------- | ------- | -------- | ------------------ | -------------------------------------------------------------------------------------------- |
-| `name`            | string  | body     | Yes                | A friendly name to give the scoped session.                                                  |
-| `permissionFlags` | number  | body     | Yes                | The [session scopes](/reference/#session-scopes) you'd like to grant to this scoped session. |
-| `longLived`       | boolean | body     | No                 | Whether you would like this session to last 24 hours or 10 years.                            |
+| Name              | Type    | Location | Required | Description                                                                                  |
+| ----------------- | ------- | -------- | -------- | -------------------------------------------------------------------------------------------- |
+| `name`            | string  | body     | Yes      | A friendly name to give the scoped session.                                                  |
+| `permissionFlags` | number  | body     | Yes      | The [session scopes](/reference/#session-scopes) you'd like to grant to this scoped session. |
+| `longLived`       | boolean | body     | No       | Whether you would like this session to last 24 hours or 10 years.                            |
 
 **Example Requests**
 
@@ -204,19 +214,22 @@ curl -X PATCH \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"name":"New Session Name"}' \
-https://cumulonimbus.link/api/users/me/sessions/1234567890
+https://cumulonimbus.link/api/users/me/sessions/94f72c7c-a059-4b8b-addc-c0806364244f
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/me/sessions/1234567890', {
-  method: 'PATCH',
-  headers: {
-    'Authorization':
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
-    'Content-Type': 'application/json',
+fetch(
+  'https://cumulonimbus.link/api/users/me/sessions/94f72c7c-a059-4b8b-addc-c0806364244f',
+  {
+    method: 'PATCH',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ name: 'New Session Name' }),
   },
-  body: JSON.stringify({ name: 'New Session Name' }),
-});
+);
 ```
 
 **Responses**
@@ -252,17 +265,20 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
-https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/1234567890
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/94f72c7c-a059-4b8b-addc-c0806364244f
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/1234567890123/sessions/1234567890', {
-  method: 'GET',
-  headers: {
-    Authorization:
-      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/94f72c7c-a059-4b8b-addc-c0806364244f',
+  {
+    method: 'GET',
+    headers: {
+      Authorization:
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+    },
   },
-});
+);
 ```
 
 :::
@@ -304,12 +320,12 @@ curl -X PATCH \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"name":"New Session Name"}' \
-https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/1234567890
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/94f72c7c-a059-4b8b-addc-c0806364244f
 ```
 
 ```js [JS Fetch]
 fetch(
-  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/1234567890',
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/94f72c7c-a059-4b8b-addc-c0806364244f',
   {
     method: 'PATCH',
     headers: {
@@ -433,7 +449,7 @@ Delete a specified session for the current account.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -503,12 +519,12 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
-https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/1234567890
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/94f72c7c-a059-4b8b-addc-c0806364244f
 ```
 
 ```js [JS Fetch]
 fetch(
-  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/1234567890',
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions/94f72c7c-a059-4b8b-addc-c0806364244f',
   {
     method: 'DELETE',
     headers: {
@@ -536,7 +552,7 @@ Delete multiple sessions for the current user.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -559,7 +575,7 @@ Requests to this endpoint using a scoped session require the session to have the
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
--d '{"ids":["me", "1234567890"]}' \
+-d '{"ids":["me", "94f72c7c-a059-4b8b-addc-c0806364244f"]}' \
 https://cumulonimbus.link/api/users/me/sessions
 ```
 
@@ -571,7 +587,7 @@ fetch('https://cumulonimbus.link/api/users/me/sessions', {
       'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({ ids: ['me', '1234567890'] }),
+  body: JSON.stringify({ ids: ['me', '94f72c7c-a059-4b8b-addc-c0806364244f'] }),
 });
 ```
 
@@ -609,7 +625,7 @@ Requests to this endpoint using a scoped session require the session to have the
 curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
--d '{"ids":["1234567890"]}' \
+-d '{"ids":["94f72c7c-a059-4b8b-addc-c0806364244f"]}' \
 https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/sessions
 ```
 
@@ -623,7 +639,7 @@ fetch(
         'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ ids: ['1234567890'] }),
+    body: JSON.stringify({ ids: ['94f72c7c-a059-4b8b-addc-c0806364244f'] }),
   },
 );
 ```
@@ -644,7 +660,7 @@ Delete all sessions for the current user.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::

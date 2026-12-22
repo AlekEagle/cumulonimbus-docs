@@ -346,7 +346,7 @@ Update a file's display name that is owned by the authenticated user.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `FILE_MODIFY(9)`
+- `FILE_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -459,7 +459,7 @@ Delete a file's display name that is owned by the authenticated user.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `FILE_MODIFY(9)`
+- `FILE_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -582,7 +582,7 @@ Update a file's extension that is owned by the authenticated user.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `FILE_MODIFY(9)`
+- `FILE_MODIFY(2)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -705,7 +705,7 @@ Delete a file owned by the authenticated user.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `FILE_DELETE(10)`
+- `FILE_DELETE(3)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -813,7 +813,7 @@ Delete multiple files owned by the authenticated user.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `FILE_DELETE(10)`
+- `FILE_DELETE(3)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -924,6 +924,10 @@ fetch('https://cumulonimbus.link/api/files', {
 
 Deletes all files owned by the user specified.
 
+::: info Email Notifications
+Once the files deletion finishes, this endpoint sends a files deletion email to the user's email address indicating whether the deletion succeeded, noting that a staff member requested the deletion. This email cannot be unsubscribed from.
+:::
+
 ::: warning Non-Public Endpoint
 This endpoint is not public and requires authentication of a user with `staff` permissions.
 :::
@@ -984,10 +988,14 @@ fetch(
 
 Deletes all files owned by the authenticated user.
 
+::: info Email Notifications
+Once the files deletion finishes, this endpoint sends a files deletion email to the user's email address, indicating whether the deletion succeeded or failed. This email cannot be unsubscribed from.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `FILE_DELETE(10)`
+- `FILE_DELETE(3)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -1048,7 +1056,7 @@ Uploads a file to the server.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `FILE_CREATE(8)`
+- `FILE_CREATE(1)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::

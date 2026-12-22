@@ -4,11 +4,15 @@
 
 Register a new user.
 
+::: info Email Notifications
+This endpoint sends an email verification email to the new user's email address. This email cannot be unsubscribed from.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_CREATE(1)`
-- `ACCOUNT_EMAIL_VERIFY(4)`
+- `ACCOUNT_CREATE(4)`
+- `ACCOUNT_EMAIL_VERIFY(7)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -205,10 +209,14 @@ fetch(
 
 Updates the current user's username.
 
+::: info Email Notifications
+This endpoint can send an account update email if the [`USERNAME_CHANGED`](/reference/#email-preferences) notification preference is enabled. It includes a **rollback link**.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -227,9 +235,9 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                            |
-| ---------- | ------ | -------- | ------------------ | ---------------------------------------------------------------------- |
-| `username` | string | body     | Yes                | The user's new username. Must be between 1 and 64 characters in length |
+| Name       | Type   | Location | Required | Description                                                            |
+| ---------- | ------ | -------- | -------- | ---------------------------------------------------------------------- |
+| `username` | string | body     | Yes      | The user's new username. Must be between 1 and 64 characters in length |
 
 **Example Requests**
 
@@ -287,10 +295,10 @@ This endpoint will require you to provide at least your password to confirm it's
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                            |
-| ---------- | ------ | -------- | ------------------ | ---------------------------------------------------------------------- |
-| `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                        |
-| `username` | string | body     | Yes                | The user's new username. Must be between 1 and 64 characters in length |
+| Name       | Type   | Location | Required | Description                                                            |
+| ---------- | ------ | -------- | -------- | ---------------------------------------------------------------------- |
+| `id`       | string | path     | Yes      | The [User's ID](/api/#user-ids)                                        |
+| `username` | string | body     | Yes      | The user's new username. Must be between 1 and 64 characters in length |
 
 **Example Requests**
 
@@ -339,11 +347,17 @@ fetch(
 
 Updates the current user's email. You will need to verify your new email address.
 
+::: info Email Notifications
+This endpoint sends an email verification email to the new email address. This email cannot be unsubscribed from.
+
+It can also send an account update email to the old email address if the [`EMAIL_CHANGED`](/reference/#email-preferences) notification preference is enabled. It includes a **rollback link**.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
-- `ACCOUNT_EMAIL_VERIFY(4)`
+- `ACCOUNT_MODIFY(5)`
+- `ACCOUNT_EMAIL_VERIFY(7)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -362,9 +376,9 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                       |
-| ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `email`    | string | body     | Yes                | The user's new email. Must be a valid email address               |
+| Name    | Type   | Location | Required | Description                                         |
+| ------- | ------ | -------- | -------- | --------------------------------------------------- |
+| `email` | string | body     | Yes      | The user's new email. Must be a valid email address |
 
 **Example Requests**
 
@@ -422,10 +436,10 @@ This endpoint will require you to provide at least your password to confirm it's
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                       |
-| ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
-| `email`    | string | body     | Yes                | The user's new email. Must be a valid email address               |
+| Name    | Type   | Location | Required | Description                                         |
+| ------- | ------ | -------- | -------- | --------------------------------------------------- |
+| `id`    | string | path     | Yes      | The [User's ID](/api/#user-ids)                     |
+| `email` | string | body     | Yes      | The user's new email. Must be a valid email address |
 
 **Example Requests**
 
@@ -470,6 +484,367 @@ fetch(
 - 409 Conflict
   - [UserExists](/reference/errors#userexists)
 
+## PUT /users/me/notification-preferences
+
+Sets the current user's [notification preferences](/reference/#email-preferences) bitmask directly.
+
+::: warning Kill Switch Behavior
+This endpoint is affected by the following [kill switches](/reference/#kill-switches):
+
+- `ACCOUNT_MODIFY(5)`
+
+and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
+:::
+
+::: warning Scoped Session
+Requests to this endpoint using a scoped session require the session to have the [`ACCOUNT_MODIFY`](/reference/#session-scopes) scope.
+:::
+
+::: warning Ratelimit
+This endpoint uses a ratelimit that is separate from the rest of the API. This ratelimit is `10` request(s) per `4` hour(s) per user. Requests that are responded to with error code `500 Internal Server Error` are not counted towards this ratelimit.
+:::
+
+**Parameters**
+
+| Name                      | Type   | Location | Required | Description                                                                                                            |
+| ------------------------- | ------ | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `notificationPreferences` | number | body     | Yes      | The [notification preferences](/reference/#email-preferences) bitmask to set. Must be an integer between `0` and `511` |
+
+**Example Requests**
+
+::: code-group
+
+```sh [cURL]
+curl -X PUT \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+-H "Content-Type: application/json" \
+-d '{"notificationPreferences": 383}' \
+https://cumulonimbus.link/api/users/me/notification-preferences
+```
+
+```js [JS Fetch]
+fetch('https://cumulonimbus.link/api/users/me/notification-preferences', {
+  method: 'PUT',
+  headers: {
+    'Authorization':
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    notificationPreferences: 383,
+  }),
+});
+```
+
+:::
+
+**Responses**
+
+- 200 OK
+  - [User](/reference/structures#user)
+- 400 Bad Request
+  - [InvalidBody](/reference/errors#invalidbody)
+
+## PUT /users/:id/notification-preferences
+
+Sets another user's [notification preferences](/reference/#email-preferences) bitmask directly.
+
+::: warning Non-Public Endpoint
+This endpoint is not public and requires authentication of a user with `staff` permissions.
+:::
+
+::: warning Scoped Session
+Requests to this endpoint using a scoped session require the session to have the [`STAFF_MODIFY_ACCOUNTS`](/reference/#session-scopes) scope.
+:::
+
+::: warning Identity Reverification
+This endpoint will require you to provide at least your password to confirm it's you. More information can found in the [Identity Reverification](/reference/#identity-reverification) section.
+:::
+
+**Parameters**
+
+| Name                      | Type   | Location | Required | Description                                                                                                            |
+| ------------------------- | ------ | -------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `id`                      | string | path     | Yes      | The [User's ID](/api/#user-ids)                                                                                        |
+| `notificationPreferences` | number | body     | Yes      | The [notification preferences](/reference/#email-preferences) bitmask to set. Must be an integer between `0` and `511` |
+
+**Example Requests**
+
+::: code-group
+
+```sh [cURL]
+curl -X PUT \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+-H "Content-Type: application/json" \
+-d '{"notificationPreferences": 383, "password": "your-password"}' \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/notification-preferences # Password is required for identity reverification.
+```
+
+```js [JS Fetch]
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/notification-preferences',
+  {
+    method: 'PUT',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      notificationPreferences: 383,
+      password: 'your-password', // Required for identity reverification.
+    }),
+  },
+);
+```
+
+:::
+
+**Responses**
+
+- 200 OK
+  - [User](/reference/structures#user)
+- 400 Bad Request
+  - [InvalidBody](/reference/errors#invalidbody)
+- 404 Not Found
+  - [InvalidUser](/reference/errors#invaliduser)
+
+## PUT /users/me/notification-preferences/:preference
+
+Enables a single [notification preference](/reference/#email-preferences) for the current user.
+
+::: warning Kill Switch Behavior
+This endpoint is affected by the following [kill switches](/reference/#kill-switches):
+
+- `ACCOUNT_MODIFY(5)`
+
+and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
+:::
+
+::: warning Scoped Session
+Requests to this endpoint using a scoped session require the session to have the [`ACCOUNT_MODIFY`](/reference/#session-scopes) scope.
+:::
+
+::: warning Ratelimit
+This endpoint uses a ratelimit that is separate from the rest of the API. This ratelimit is `30` request(s) per `15` minute(s) per user and is shared with the other individual notification preference endpoints. Requests that are responded to with error code `500 Internal Server Error` are not counted towards this ratelimit.
+:::
+
+**Parameters**
+
+| Name         | Type   | Location | Required | Description                                                                                |
+| ------------ | ------ | -------- | -------- | ------------------------------------------------------------------------------------------ |
+| `preference` | number | path     | Yes      | The bitmask of a single [notification preference](/reference/#email-preferences) to enable |
+
+**Example Requests**
+
+::: code-group
+
+```sh [cURL]
+curl -X PUT \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+https://cumulonimbus.link/api/users/me/notification-preferences/128
+```
+
+```js [JS Fetch]
+fetch('https://cumulonimbus.link/api/users/me/notification-preferences/128', {
+  method: 'PUT',
+  headers: {
+    Authorization:
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+  },
+});
+```
+
+:::
+
+**Responses**
+
+- 200 OK
+  - [User](/reference/structures#user)
+- 400 Bad Request
+  - [InvalidBody](/reference/errors#invalidbody)
+
+## PUT /users/:id/notification-preferences/:preference
+
+Enables a single [notification preference](/reference/#email-preferences) for another user.
+
+::: warning Non-Public Endpoint
+This endpoint is not public and requires authentication of a user with `staff` permissions.
+:::
+
+::: warning Scoped Session
+Requests to this endpoint using a scoped session require the session to have the [`STAFF_MODIFY_ACCOUNTS`](/reference/#session-scopes) scope.
+:::
+
+::: warning Identity Reverification
+This endpoint will require you to provide at least your password to confirm it's you. More information can found in the [Identity Reverification](/reference/#identity-reverification) section.
+:::
+
+**Parameters**
+
+| Name         | Type   | Location | Required | Description                                                                                |
+| ------------ | ------ | -------- | -------- | ------------------------------------------------------------------------------------------ |
+| `id`         | string | path     | Yes      | The [User's ID](/api/#user-ids)                                                            |
+| `preference` | number | path     | Yes      | The bitmask of a single [notification preference](/reference/#email-preferences) to enable |
+
+**Example Requests**
+
+::: code-group
+
+```sh [cURL]
+curl -X PUT \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+-H "Content-Type: application/json" \
+-d '{"password": "your-password"}' \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/notification-preferences/128 # Password is required for identity reverification.
+```
+
+```js [JS Fetch]
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/notification-preferences/128',
+  {
+    method: 'PUT',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      password: 'your-password', // Required for identity reverification.
+    }),
+  },
+);
+```
+
+:::
+
+**Responses**
+
+- 200 OK
+  - [User](/reference/structures#user)
+- 400 Bad Request
+  - [InvalidBody](/reference/errors#invalidbody)
+- 404 Not Found
+  - [InvalidUser](/reference/errors#invaliduser)
+
+## DELETE /users/me/notification-preferences/:preference
+
+Disables a single [notification preference](/reference/#email-preferences) for the current user.
+
+::: warning Kill Switch Behavior
+This endpoint is affected by the following [kill switches](/reference/#kill-switches):
+
+- `ACCOUNT_MODIFY(5)`
+
+and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
+:::
+
+::: warning Scoped Session
+Requests to this endpoint using a scoped session require the session to have the [`ACCOUNT_MODIFY`](/reference/#session-scopes) scope.
+:::
+
+::: warning Ratelimit
+This endpoint uses a ratelimit that is separate from the rest of the API. This ratelimit is `30` request(s) per `15` minute(s) per user and is shared with the other individual notification preference endpoints. Requests that are responded to with error code `500 Internal Server Error` are not counted towards this ratelimit.
+:::
+
+**Parameters**
+
+| Name         | Type   | Location | Required | Description                                                                                 |
+| ------------ | ------ | -------- | -------- | ------------------------------------------------------------------------------------------- |
+| `preference` | number | path     | Yes      | The bitmask of a single [notification preference](/reference/#email-preferences) to disable |
+
+**Example Requests**
+
+::: code-group
+
+```sh [cURL]
+curl -X DELETE \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+https://cumulonimbus.link/api/users/me/notification-preferences/128
+```
+
+```js [JS Fetch]
+fetch('https://cumulonimbus.link/api/users/me/notification-preferences/128', {
+  method: 'DELETE',
+  headers: {
+    Authorization:
+      'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+  },
+});
+```
+
+:::
+
+**Responses**
+
+- 200 OK
+  - [User](/reference/structures#user)
+- 400 Bad Request
+  - [InvalidBody](/reference/errors#invalidbody)
+
+## DELETE /users/:id/notification-preferences/:preference
+
+Disables a single [notification preference](/reference/#email-preferences) for another user.
+
+::: warning Non-Public Endpoint
+This endpoint is not public and requires authentication of a user with `staff` permissions.
+:::
+
+::: warning Scoped Session
+Requests to this endpoint using a scoped session require the session to have the [`STAFF_MODIFY_ACCOUNTS`](/reference/#session-scopes) scope.
+:::
+
+::: warning Identity Reverification
+This endpoint will require you to provide at least your password to confirm it's you. More information can found in the [Identity Reverification](/reference/#identity-reverification) section.
+:::
+
+**Parameters**
+
+| Name         | Type   | Location | Required | Description                                                                                 |
+| ------------ | ------ | -------- | -------- | ------------------------------------------------------------------------------------------- |
+| `id`         | string | path     | Yes      | The [User's ID](/api/#user-ids)                                                             |
+| `preference` | number | path     | Yes      | The bitmask of a single [notification preference](/reference/#email-preferences) to disable |
+
+**Example Requests**
+
+::: code-group
+
+```sh [cURL]
+curl -X DELETE \
+-H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
+-H "Content-Type: application/json" \
+-d '{"password": "your-password"}' \
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/notification-preferences/128 # Password is required for identity reverification.
+```
+
+```js [JS Fetch]
+fetch(
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/notification-preferences/128',
+  {
+    method: 'DELETE',
+    headers: {
+      'Authorization':
+        'eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      password: 'your-password', // Required for identity reverification.
+    }),
+  },
+);
+```
+
+:::
+
+**Responses**
+
+- 200 OK
+  - [User](/reference/structures#user)
+- 400 Bad Request
+  - [InvalidBody](/reference/errors#invalidbody)
+- 404 Not Found
+  - [InvalidUser](/reference/errors#invaliduser)
+
 ## PUT /users/me/verify
 
 Verifies a user's email using the token sent to their email.
@@ -477,8 +852,8 @@ Verifies a user's email using the token sent to their email.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
-- `ACCOUNT_EMAIL_VERIFY(4)`
+- `ACCOUNT_MODIFY(5)`
+- `ACCOUNT_EMAIL_VERIFY(7)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -549,9 +924,9 @@ This endpoint will require you to provide at least your password to confirm it's
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                       |
-| ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
+| Name | Type   | Location | Required | Description                     |
+| ---- | ------ | -------- | -------- | ------------------------------- |
+| `id` | string | path     | Yes      | The [User's ID](/api/#user-ids) |
 
 **Example Requests**
 
@@ -611,9 +986,9 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                       |
-| ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
+| Name | Type   | Location | Required | Description                     |
+| ---- | ------ | -------- | -------- | ------------------------------- |
+| `id` | string | path     | Yes      | The [User's ID](/api/#user-ids) |
 
 **Example Requests**
 
@@ -659,6 +1034,10 @@ fetch(
 
 Resend the current user's verification email.
 
+::: info Email Notifications
+This endpoint sends an email verification email to the current user's email address. This email cannot be unsubscribed from.
+:::
+
 ::: warning Ratelimit
 This endpoint uses a ratelimit that is separate from the rest of the API. This ratelimit is `1` request(s) per `5` minute(s) per user. Requests that are responded to with error code `500 Internal Server Error` are not counted towards this ratelimit.
 :::
@@ -666,8 +1045,8 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
-- `ACCOUNT_EMAIL_VERIFY(4)`
+- `ACCOUNT_MODIFY(5)`
+- `ACCOUNT_EMAIL_VERIFY(7)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -712,6 +1091,10 @@ fetch('https://cumulonimbus.link/api/users/me/verify', {
 ## GET /users/:id/verify
 
 Resend another user's verification email.
+
+::: info Email Notifications
+This endpoint sends an email verification email to the user's email address. This email cannot be unsubscribed from.
+:::
 
 ::: warning Non-Public Endpoint
 This endpoint is not public and requires authentication of a user with `staff` permissions.
@@ -765,10 +1148,14 @@ fetch(
 
 Updates the current user's password.
 
+::: info Email Notifications
+This endpoint can send a password changed email if the [`PASSWORD_CHANGED`](/reference/#email-preferences) notification preference is enabled. It includes a **lockdown link**.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -787,9 +1174,9 @@ This endpoint uses a ratelimit that is separate from the rest of the API. This r
 
 **Parameters**
 
-| Name          | Type   | Location | Required           | Description                                                       |
-| ------------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `newPassword` | string | body     | Yes                | The user's new password. Must be no more than 72 bytes in length  |
+| Name          | Type   | Location | Required | Description                                                      |
+| ------------- | ------ | -------- | -------- | ---------------------------------------------------------------- |
+| `newPassword` | string | body     | Yes      | The user's new password. Must be no more than 72 bytes in length |
 
 **Example Requests**
 
@@ -843,10 +1230,10 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 **Parameters**
 
-| Name          | Type   | Location | Required           | Description                                                       |
-| ------------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `id`          | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
-| `newPassword` | string | body     | Yes                | The user's new password. Must be no more than 72 bytes in length  |
+| Name          | Type   | Location | Required | Description                                                      |
+| ------------- | ------ | -------- | -------- | ---------------------------------------------------------------- |
+| `id`          | string | path     | Yes      | The [User's ID](/api/#user-ids)                                  |
+| `newPassword` | string | body     | Yes      | The user's new password. Must be no more than 72 bytes in length |
 
 **Example Requests**
 
@@ -905,9 +1292,9 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                       |
-| ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
+| Name | Type   | Location | Required | Description                     |
+| ---- | ------ | -------- | -------- | ------------------------------- |
+| `id` | string | path     | Yes      | The [User's ID](/api/#user-ids) |
 
 **Example Requests**
 
@@ -967,9 +1354,9 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                       |
-| ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
+| Name | Type   | Location | Required | Description                     |
+| ---- | ------ | -------- | -------- | ------------------------------- |
+| `id` | string | path     | Yes      | The [User's ID](/api/#user-ids) |
 
 **Example Requests**
 
@@ -1013,6 +1400,10 @@ fetch(
 
 Bans a user.
 
+::: info Email Notifications
+This endpoint sends a banned notice email to the banned user's email address. This email cannot be unsubscribed from.
+:::
+
 ::: warning Non-Public Endpoint
 This endpoint is not public and requires authentication of a user with `staff` permissions.
 :::
@@ -1027,10 +1418,10 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                       |
-| ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
-| `reason`   | string | body     | Yes                | The reason for banning the user's account.                        |
+| Name     | Type   | Location | Required | Description                                |
+| -------- | ------ | -------- | -------- | ------------------------------------------ |
+| `id`     | string | path     | Yes      | The [User's ID](/api/#user-ids)            |
+| `reason` | string | body     | Yes      | The reason for banning the user's account. |
 
 **Example Requests**
 
@@ -1089,9 +1480,9 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                       |
-| ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
+| Name | Type   | Location | Required | Description                     |
+| ---- | ------ | -------- | -------- | ------------------------------- |
+| `id` | string | path     | Yes      | The [User's ID](/api/#user-ids) |
 
 **Example Requests**
 
@@ -1138,7 +1529,7 @@ Updates the current user's domain.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -1265,10 +1656,14 @@ fetch(
 
 Deletes the current user. Once the deletion is queued it cannot be undone and the user's account will be permanently removed.
 
+::: info Email Notifications
+Once the account deletion finishes, this endpoint sends an account deletion email to the user's email address, indicating whether the deletion succeeded or failed. This email cannot be unsubscribed from.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_DELETE(3)`
+- `ACCOUNT_DELETE(6)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -1322,6 +1717,10 @@ fetch('https://cumulonimbus.link/api/users/me', {
 
 Deletes a specified user.
 
+::: info Email Notifications
+Once the account deletion finishes, this endpoint sends an account deletion email to the user's email address indicating whether the deletion succeeded, noting that a staff member requested the deletion. This email cannot be unsubscribed from.
+:::
+
 ::: warning Non-Public Endpoint
 This endpoint is not public and requires authentication of a user with `staff` permissions.
 :::
@@ -1336,9 +1735,9 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 **Parameters**
 
-| Name       | Type   | Location | Required           | Description                                                       |
-| ---------- | ------ | -------- | ------------------ | ----------------------------------------------------------------- |
-| `id`       | string | path     | Yes                | The [User's ID](/api/#user-ids)                                   |
+| Name | Type   | Location | Required | Description                     |
+| ---- | ------ | -------- | -------- | ------------------------------- |
+| `id` | string | path     | Yes      | The [User's ID](/api/#user-ids) |
 
 **Example Requests**
 
@@ -1383,6 +1782,10 @@ fetch(
 
 Delete multiple users.
 
+::: info Email Notifications
+Once each account deletion finishes, this endpoint sends an account deletion email to each user's email address indicating whether the deletion succeeded, noting that a staff member requested the deletion. This email cannot be unsubscribed from.
+:::
+
 ::: warning Non-Public Endpoint
 This endpoint is not public and requires authentication of a user with `staff` permissions.
 :::
@@ -1397,9 +1800,9 @@ This endpoint will require you to provide your password to confirm it's you. Mor
 
 **Parameters**
 
-| Name       | Type     | Location | Required           | Description                                                       |
-| ---------- | -------- | -------- | ------------------ | ----------------------------------------------------------------- |
-| `ids`      | string[] | body     | Yes                | An array of [User IDs](/api/#user-ids)                            |
+| Name  | Type     | Location | Required | Description                            |
+| ----- | -------- | -------- | -------- | -------------------------------------- |
+| `ids` | string[] | body     | Yes      | An array of [User IDs](/api/#user-ids) |
 
 **Example Requests**
 

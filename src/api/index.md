@@ -18,7 +18,7 @@ Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNN
 
 Cumulonimbus API endpoints have ratelimits to prevent abuse. The default ratelimit is `100` request(s) per `1` minute(s), but this can vary depending on the endpoint. If you exceed the ratelimit, you will receive a [`RateLimited`](/reference/errors#ratelimited) error.
 
-In addition to the default ratelimit, there is also a burst ratelimit. The burst ratelimit is `3` request(s) per `1` second(s). If you exceed the burst ratelimit, you will also receive a [`RateLimited`](/reference/errors#ratelimited) error.
+In addition to the default ratelimit, there is also a burst ratelimit. The burst ratelimit is `5` request(s) per `1` second(s). If you exceed the burst ratelimit, you will also receive a [`RateLimited`](/reference/errors#ratelimited) error.
 
 Staff endpoints generally do not have a ratelimit that differs from the default.
 

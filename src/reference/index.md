@@ -31,16 +31,18 @@ https://cdn.cumulonimbus.link
 The Cumulonimbus API has a number of kill switches that can be toggled on and off by users with staff permissions. These switches can be used to disable certain features of the API in the event of an emergency or to prevent abuse. Kill switches do not affect users with staff permissions. These kill switches are not intended to be used as a solution to long-term problems, but rather as a temporary measure to prevent abuse or to mitigate the impact of an emergency.
 
 - `GLOBAL(0)` - Disables **ALL** API endpoints. This is the most severe kill switch and prevents all API requests from being processed. This switch should only be used in the most severe of emergencies.
-- `ACCOUNT_CREATE(1)` - Disables the creation of new accounts.
-- `ACCOUNT_MODIFY(2)` - Disables the ability to modify existing accounts.
-- `ACCOUNT_DELETE(3)` - Disables the ability to delete accounts.
-- `ACCOUNT_EMAIL_VERIFY(4)` - Disables the ability to request email verification emails. (This does not affect system emails that are not related to email verification, e.g. account ban notifications.)
-- `ACCOUNT_LOGIN(5)` - Disables the ability to log in.
-- `ACCOUNT_REQUEST_PASSWORD_RESET(6)` - Disables the ability to request password reset emails. Doesn't affect users who already have valid password reset tokens.
-- `ACCOUNT_PERFORM_PASSWORD_RESET(7)` - Disables the ability to perform password resets.
-- `FILE_CREATE(8)` - Disables the ability to upload files.
-- `FILE_MODIFY(9)` - Disables the ability to modify files.
-- `FILE_DELETE(10)` - Disables the ability to delete files.
+- `FILE_CREATE(1)` - Disables the ability to upload files.
+- `FILE_MODIFY(2)` - Disables the ability to modify files.
+- `FILE_DELETE(3)` - Disables the ability to delete files.
+- `ACCOUNT_CREATE(4)` - Disables the creation of new accounts.
+- `ACCOUNT_MODIFY(5)` - Disables the ability to modify existing accounts.
+- `ACCOUNT_DELETE(6)` - Disables the ability to delete accounts.
+- `ACCOUNT_EMAIL_VERIFY(7)` - Disables the ability to request email verification emails. (This does not affect system emails that are not related to email verification, e.g. account ban notifications.)
+- `ACCOUNT_LOGIN(8)` - Disables the ability to log in.
+- `ACCOUNT_REQUEST_PASSWORD_RESET(9)` - Disables the ability to request password reset emails. Doesn't affect users who already have valid password reset tokens.
+- `ACCOUNT_PERFORM_PASSWORD_RESET(10)` - Disables the ability to perform password resets.
+- `ACCOUNT_ROLLBACK(11)` - Disables the ability to roll back account changes using a rollback token.
+- `ACCOUNT_LOCKDOWN(12)` - Disables the ability to lock down accounts using a lockdown token.
 
 For more information on kill switches, see the [Kill Switch Endpoints](/api/killswitches) documentation. Specific endpoints will also have information on how kill switches affect them.
 
@@ -151,6 +153,26 @@ The Cumulonimbus API allows for the creation of sessions with specific scopes. T
 | `STAFF_MODIFY_INSTRUCTIONS`   | `262144`  | Grants access to modify instruction information.                                                                                                                                                                                     |
 | `STAFF_MODIFY_KILLSWITCHES`   | `524288`  | Grants access to modify kill switch information.                                                                                                                                                                                     |
 | `STAFF_MODIFY_LOGLEVEL`       | `1048576` | Grants access to modify the log level of the server.                                                                                                                                                                                 |
+
+## Email Preferences
+
+Users can configure their email preferences to control which types of emails they receive from Cumulonimbus, they're stored on the user as a set of boolean flags indicating which types of emails the user wants to receive. By default they are all set to `true`.
+
+| Preference               | Bitmask | Description                                                                                                                                   |
+| ------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEW_LOGIN`              | `1`     | Receives an email when a new login is detected.                                                                                               |
+| `NEW_SCOPED_SESSION`     | `2`     | Receives an email when a new scoped session is created.                                                                                       |
+| `NEW_SECOND_FACTOR`      | `4`     | Receives an email when a new second factor is added.                                                                                          |
+| `DELETED_SECOND_FACTOR`  | `8`     | Receives an email when a second factor is deleted.                                                                                            |
+| `NEW_BACKUP_CODES`       | `16`    | Receives an email when new backup codes are generated.                                                                                        |
+| `PASSWORD_RESET_REQUEST` | `32`    | Receives an email when a password reset is requested. Disabling this will disable password reset requests unless your account is in lockdown. |
+| `USERNAME_CHANGED`       | `64`    | Receives an email when the username is changed.                                                                                               |
+| `EMAIL_CHANGED`          | `128`   | Receives an email at the old email address when the email address is changed.                                                                 |
+| `PASSWORD_CHANGED`       | `256`   | Receives an email when the password is changed.                                                                                               |
+
+Having these emails enabled not only notifies you of important account activities, but also helps you quickly respond to any unauthorized changes or suspicious activities on your account via rollback/lockdown links that are included in the emails.
+
+Some emails cannot be unsubscribed from and are always sent regardless of your email preferences, such as email verification emails, banned notices, account and files deletion emails, and the backup code used email. The backup code used email is sent whenever a backup code is used to complete a second factor challenge, whether that is during login or during [identity reverification](#identity-reverification).
 
 ## Log Levels
 

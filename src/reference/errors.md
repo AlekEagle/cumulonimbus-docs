@@ -206,6 +206,25 @@ interface InvalidPermissionFlags {
 }
 ```
 
+## InvalidKillswitch
+
+```ts
+interface InvalidKillswitch {
+  code: 'INVALID_KILLSWITCH_ERROR';
+  message: 'Invalid Killswitch';
+}
+```
+
+## InvalidBody
+
+```ts
+interface InvalidBody {
+  code: 'INVALID_BODY_ERROR';
+  message: 'Invalid Body';
+  fields?: string[]; // List of fields that caused the invalid body error
+}
+```
+
 ## InvalidSubdomain
 
 ```ts
@@ -248,6 +267,24 @@ interface UserExists {
 interface InstructionExists {
   code: 'INSTRUCTION_EXISTS_ERROR';
   message: 'Instruction Exists';
+}
+```
+
+## PasswordResetsDisabled
+
+```ts
+interface PasswordResetsDisabled {
+  code: 'PASSWORD_RESETS_DISABLED_ERROR';
+  message: 'Password Resets Disabled';
+}
+```
+
+## PasswordResetRequired
+
+```ts
+interface PasswordResetRequired {
+  code: 'PASSWORD_RESET_REQUIRED_ERROR';
+  message: 'Password Reset Required';
 }
 ```
 

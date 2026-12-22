@@ -124,6 +124,24 @@ interface PasswordReset {
 }
 ```
 
+## AccountRollback
+
+```ts
+interface AccountRollback {
+  code: 'ACCOUNT_ROLLBACK_SUCCESS';
+  message: 'Account Successfully Rolled Back';
+}
+```
+
+## AccountLockdown
+
+```ts
+interface AccountLockdown {
+  code: 'ACCOUNT_LOCKDOWN_SUCCESS';
+  message: 'Account Successfully Locked Down';
+}
+```
+
 ## VerifyEmail
 
 ```ts

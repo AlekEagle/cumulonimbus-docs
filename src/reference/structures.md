@@ -28,6 +28,7 @@ interface User {
   domain: string; // Omitted in List<T>
   subdomain: string | null; // Omitted in List<T>
   verifiedAt: TimestampString | null; // Omitted in List<T>
+  notificationPreferences: number; // Omitted in List<T>
   twoFactorBackupCodeUsedAt: TimestampString | null; // Omitted in List<T>
   bannedAt: TimestampString | null; // Omitted in List<T>
   createdAt: TimestampString; // Omitted in List<T>

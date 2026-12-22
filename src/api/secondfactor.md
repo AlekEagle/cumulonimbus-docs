@@ -115,11 +115,11 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
-https://cumulonimbus.link/api/users/me/2fa/1234567890
+https://cumulonimbus.link/api/users/me/2fa/d4e8a9c1-7b2f-4e63-8a19-3c5f0e2b7d41
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/me/2fa/1234567890', {
+fetch('https://cumulonimbus.link/api/users/me/2fa/d4e8a9c1-7b2f-4e63-8a19-3c5f0e2b7d41', {
   method: 'GET',
   headers: {
     Authorization:
@@ -163,12 +163,12 @@ Requests to this endpoint using a scoped session require the session to have the
 ```sh [cURL]
 curl -X GET \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
-https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/1234567890
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/d4e8a9c1-7b2f-4e63-8a19-3c5f0e2b7d41
 ```
 
 ```js [JS Fetch]
 fetch(
-  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/1234567890',
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/d4e8a9c1-7b2f-4e63-8a19-3c5f0e2b7d41',
   {
     method: 'GET',
     headers: {
@@ -196,7 +196,7 @@ Begins the process of registering a new TOTP second factor for the current user.
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -248,10 +248,14 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/totp', {
 
 Completes the process of registering a new TOTP second factor for the current user.
 
+::: info Email Notifications
+This endpoint can send a second factor enrolled email if the [`NEW_SECOND_FACTOR`](/reference/#email-preferences) notification preference is enabled. It includes a **rollback link**.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -308,7 +312,7 @@ Begins the process of registering a new WebAuthn second factor for the current u
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -360,10 +364,14 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/webauthn', {
 
 Completes the process of registering a new WebAuthn second factor for the current user.
 
+::: info Email Notifications
+This endpoint can send a second factor enrolled email if the [`NEW_SECOND_FACTOR`](/reference/#email-preferences) notification preference is enabled. It includes a **rollback link**.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 
@@ -421,10 +429,14 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/webauthn/confirm', {
 
 Regenerate backup codes for the current user. You must have at least one second factor enabled to use this endpoint.
 
+::: info Email Notifications
+This endpoint can send a backup codes rotated email if the [`NEW_BACKUP_CODES`](/reference/#email-preferences) notification preference is enabled. It includes a **rollback link**.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -476,10 +488,14 @@ fetch('https://cumulonimbus.link/api/users/me/2fa/backup', {
 
 Deletes the specified second factor for the current user.
 
+::: info Email Notifications
+This endpoint can send a second factor removed email if the [`DELETED_SECOND_FACTOR`](/reference/#email-preferences) notification preference is enabled. It includes a **rollback link**.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -507,11 +523,11 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password": "password"}' \
-https://cumulonimbus.link/api/users/me/2fa/1234567890
+https://cumulonimbus.link/api/users/me/2fa/d4e8a9c1-7b2f-4e63-8a19-3c5f0e2b7d41
 ```
 
 ```js [JS Fetch]
-fetch('https://cumulonimbus.link/api/users/me/2fa/1234567890', {
+fetch('https://cumulonimbus.link/api/users/me/2fa/d4e8a9c1-7b2f-4e63-8a19-3c5f0e2b7d41', {
   method: 'DELETE',
   headers: {
     'Authorization':
@@ -563,12 +579,12 @@ curl -X DELETE \
 -H "Authorization: eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImlWWllzcEdGeF8wNHRNNWh0aEcxS3dtal9hTXotRG1QMlpoX1BYY0pYcW8ifQ.eyJwdXJwb3NlIjoiU0VTU0lPTiIsImlhdCI6MTc5NzI3MDc3NiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo1MTczIiwic3ViIjoiNWIxYjc4MDUtMzQ1ZS00MmE5LTkxOTUtZTVmMjcwODU2YTk5IiwianRpIjoiOTRmNzJjN2MtYTA1OS00YjhiLWFkZGMtYzA4MDYzNjQyNDRmIiwiZXhwIjoyMTEyODQ2Nzc2fQ.SbTY17ow7eLiSYraRKGasrbiV-w8GHY1mpF-wpWSJNb9Fw-FPouTYxmyzHuu5VLyNUDtELFkm8ea0ObDyBGD8A" \
 -H "Content-Type: application/json" \
 -d '{"password": "password"}' \
-https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/1234567890
+https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/d4e8a9c1-7b2f-4e63-8a19-3c5f0e2b7d41
 ```
 
 ```js [JS Fetch]
 fetch(
-  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/1234567890',
+  'https://cumulonimbus.link/api/users/5b1b7805-345e-42a9-9195-e5f270856a99/2fa/d4e8a9c1-7b2f-4e63-8a19-3c5f0e2b7d41',
   {
     method: 'DELETE',
     headers: {
@@ -595,10 +611,14 @@ fetch(
 
 Deletes the provided second factors for the current user.
 
+::: info Email Notifications
+This endpoint can send a second factors removed email if the [`DELETED_SECOND_FACTOR`](/reference/#email-preferences) notification preference is enabled. It includes a **lockdown link**.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
@@ -726,10 +746,14 @@ fetch(
 
 Deletes all second factors for the current user.
 
+::: info Email Notifications
+This endpoint can send a second factors removed email if the [`DELETED_SECOND_FACTOR`](/reference/#email-preferences) notification preference is enabled. It includes a **lockdown link**.
+:::
+
 ::: warning Kill Switch Behavior
 This endpoint is affected by the following [kill switches](/reference/#kill-switches):
 
-- `ACCOUNT_MODIFY(2)`
+- `ACCOUNT_MODIFY(5)`
 
 and will fail with the error [ServiceUnavailable](/reference/errors#serviceunavailable) if any of these kill switches are enabled.
 :::
